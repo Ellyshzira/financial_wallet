@@ -7,7 +7,8 @@ Data is stored in Supabase; each person only sees their own data.
 | File | What it is | In GitHub? |
 |---|---|---|
 | `index.html` | The app | yes |
-| `supabase-adapter.js` | Connects the app to Supabase, shows sign-in | yes (after you add your keys) |
+| `supabase-adapter.js` | Connects the app to Supabase, shows sign-in / create account | yes (after you add your keys) |
+| `icons/`, `manifest.webmanifest` | Wallet logo, browser tab icon, home-screen icon | yes |
 | `supabase-schema.sql` | Creates the database table and privacy rules | yes |
 | `supabase-seed.sql` | Your personal data | **no**, keep it on your computer |
 | `.gitignore` | Stops the seed file being committed | yes |
@@ -41,8 +42,20 @@ In Supabase: **Authentication > URL Configuration**
 - **Site URL:** your new address, e.g. `https://financial-wallet.netlify.app`
 - **Redirect URLs:** add the same address.
 
+## 4b. Email + password sign-in
+In Supabase: **Authentication > Sign In / Providers > Email** — make sure **Email** is enabled.
+- **Confirm email ON** (default): new accounts get a confirmation link first, then can sign in.
+- **Confirm email OFF**: new accounts are signed in right away after "Create account".
+
+Already used the app with the old email-link sign-in? Your account has no password yet.
+On the sign-in screen tap **Forgot password?**, open the email, and set one.
+
+**Remember me** (on the sign-in screen):
+- Ticked: you stay signed in on that browser, even after closing it.
+- Not ticked: you're signed out when you close the tab or browser.
+
 ## 5. Load your data (once)
-1. Open your new address, enter your email, and tap the sign-in link.
+1. Open your new address, create an account (or sign in).
 2. In Supabase **SQL Editor > New query**, paste `supabase-seed.sql`.
 3. Change `YOUR-EMAIL@example.com` to the email you signed in with.
 4. Click **Run**. You should see `Success`.
@@ -52,5 +65,6 @@ Each new user who signs in gets an empty app. The seed only goes to the email yo
 
 ## Notes
 - Sign out: **More > Sign out**.
+- Light / dark mode: the moon/sun button at the top, or **Settings > Appearance** (Auto follows your phone).
 - Changes sync live across your phone and computer.
 - Your old claude.ai link keeps its own separate copy. Changes in one do not appear in the other.
