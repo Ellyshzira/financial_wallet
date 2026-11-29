@@ -269,6 +269,20 @@ tr.click{cursor:pointer}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(108px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:14px;font-size:14px;font-weight:600;max-width:calc(100% - 32px);text-align:center;box-shadow:var(--shadow-lg);animation:fadein .2s ease-out}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+.help{display:flex;flex-direction:column;gap:10px}
+.help details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow);overflow:hidden}
+.help summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:13px 16px;font-weight:700;font-size:15.5px}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s ease;flex:none}
+.help details[open] summary::after{transform:rotate(-135deg)}
+.help summary .glyph{width:32px;height:32px;border-radius:10px;font-size:13px;font-weight:800}
+.help-b{padding:0 16px 14px 60px;color:var(--ink);font-size:14.5px;line-height:1.6}
+.help-b p{margin:0 0 9px}
+.help-b ul{margin:0 0 9px;padding-left:18px}
+.help-b li{margin-bottom:5px}
+.help-b b{font-weight:700}
+@media (max-width:420px){.help-b{padding-left:16px}}
+
 /* Wider screens: a little more breathing room, centred sheets */
 @media (min-width:760px){
   .app{padding-top:28px;gap:26px}
@@ -359,6 +373,124 @@ tr.click{cursor:pointer}
 
   <section data-view="expenses" id="v-expenses" hidden=""></section>
   <section data-view="history" id="v-history" hidden=""></section>
+  <section data-view="help" id="v-help" hidden="">
+    <div class="sec-head"><div><h2 class="h2">How to use Financial Wallet</h2><div class="muted small">Tap a topic to open it.</div></div></div>
+    <div class="help">
+      <details open><summary><span class="glyph">1</span>Getting started</summary><div class="help-b">
+        <p><b>Create an account.</b> On the sign-in screen tap <b>Create account</b>, enter your email and a password (6+ characters), then tap <b>Create account</b>. Already have one? Use <b>Sign in</b>.</p>
+        <p><b>Remember me.</b> Ticked: you stay signed in on this device, even after closing the browser. Not ticked: you're signed out when you close the tab or browser. Untick it on shared or public computers.</p>
+        <p><b>Forgot password?</b> Tap it on the sign-in screen, enter your email, open the link we send you, and set a new password.</p>
+        <p><b>Set up in 3 steps:</b> ① add your bank and e-wallet accounts on <b>Home</b>, ② enter your take-home pay and payday under <b>Daily expenses</b>, ③ add your debts with <b>Add debt</b>.</p>
+        <p><b>Install it like an app.</b> iPhone: open the site in Safari → Share → <b>Add to Home Screen</b>. Android: Chrome menu ⋮ → <b>Add to Home screen</b>. You get the wallet icon and a full-screen app. Sign in once inside it.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">2</span>Getting around</summary><div class="help-b">
+        <ul>
+          <li><b>Home</b>: your accounts, daily expenses, part-time income and pay-cycle summary.</li>
+          <li><b>Debts</b>: total owed, bills due this cycle, milestones and quick actions.</li>
+          <li><b>Pay</b> (yellow button): record a payment on any debt.</li>
+          <li><b>Manage</b>: the full list of debts and your monthly commitments.</li>
+          <li><b>More</b>: Payoff plan, Payment history, this guide, and sign out.</li>
+        </ul>
+        <p>The top bar has a <b>moon/sun</b> button for dark or light mode, <b>Export</b> (download arrow) and <b>Settings</b> (sliders).</p>
+      </div></details>
+
+      <details><summary><span class="glyph">3</span>Accounts (banks &amp; e-wallets)</summary><div class="help-b">
+        <p>Your accounts appear as cards at the top of <b>Home</b>. Swipe left or right to see them all. The total of all balances is shown on the right.</p>
+        <p><b>Add:</b> swipe to the end and tap <b>+ Add account</b>. Enter the name (e.g. Maybank, CIMB, TnG), current balance, type (Bank, E-wallet, Savings, Cash, Other), optional last 4 card digits, and a card colour.</p>
+        <p><b>Edit or delete:</b> tap a card.</p>
+        <p>Balances update by themselves. An expense takes money out of the account you paid from, and part-time income adds money to the account it went into. Editing or deleting an entry corrects the balance too.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">4</span>Daily expenses &amp; pay cycle</summary><div class="help-b">
+        <p>Your spending is tracked per <b>pay cycle</b>: from your payday to the day before the next payday (e.g. 25 Nov – 24 Dec).</p>
+        <p><b>Payday:</b> choose the day your salary comes in, under <b>Daily expenses</b> or in <b>Settings</b>. If a month is shorter (e.g. payday 31st in February), the cycle starts on the last day of that month.</p>
+        <p><b>Monthly take-home pay:</b> your salary after EPF, SOCSO and tax.</p>
+        <p><b>The summary</b> shows take-home pay, minus monthly commitments, minus debt paid this cycle, minus daily expenses = <b>Left to spend</b>. <b>Safe per day</b> divides what's left by the days remaining until payday.</p>
+        <p><b>Add an expense:</b> tap <b>+ Add</b>, then enter the amount, the account it was paid from, date, category (Food, Fuel, Shopping, Transport, Entertainment, Health, Other) and an optional note. Tap an expense to edit or delete it.</p>
+        <p><b>Spending by category</b> bars show where your money goes this cycle. <b>Cycle history</b> lists income, debt and expenses for your past cycles.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">5</span>Part-time income</summary><div class="help-b">
+        <p>Log extra money such as freelance work, side jobs or e-hailing. Tap <b>+ Add</b> next to <b>Part-time income</b>, enter the amount, which account received it, the date and the source.</p>
+        <p>It's added to the account balance and to this cycle's <b>Left to spend</b>.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">6</span>Debts tab</summary><div class="help-b">
+        <p><b>The green card</b> shows your total owed, how much you've paid off so far, the month you'll be <b>debt-free</b> with your current plan, and your total <b>monthly budget</b> (minimums + extra + commitments).</p>
+        <p><b>Quick actions:</b> <b>Pay</b> (record a payment), <b>Add debt</b>, <b>Extra cash</b> (plan a one-time lump sum like a bonus) and <b>Compare</b> (opens the Payoff plan).</p>
+        <p><b>Bills this cycle</b> lists every debt with its due date, the amount the plan says to pay, and its status (<i>Due in X days</i>, <i>Paid</i>). Tap <b>Pay</b> on a bill to pay it.</p>
+        <p><b>Milestones</b> light up at 25%, 50%, 75% and 100% paid off.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">7</span>Adding &amp; editing a debt</summary><div class="help-b">
+        <p>Tap <b>Add debt</b>, then choose how you pay it:</p>
+        <ul>
+          <li><b>Same each month</b>: a fixed installment (car loan, PTPTN, personal loan). Enter the monthly amount and months left.</li>
+          <li><b>Monthly bills</b>: amounts that change (BNPL like Atome/SPayLater, MARA). Enter each due date and amount.</li>
+          <li><b>Balance + rate</b>: credit cards and anything charging interest on the balance. Enter the balance, yearly interest rate (APR %) and minimum payment.</li>
+        </ul>
+        <p>Also pick the <b>type</b> (credit card, car, home, study, BNPL, family…) and the <b>due day</b>.</p>
+        <p><b>Tap any debt</b> to see its details: progress, interest left, payoff month, upcoming bills and past payments. From there you can <b>Pay</b>, <b>Edit</b>, <b>Update balance from statement</b> (fixes drift from interest or fees), or <b>Delete</b> the debt. Its payments stay in History.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">8</span>Paying a debt</summary><div class="help-b">
+        <p>Tap the yellow <b>Pay</b> button. Choose the debt, then the amount: use a quick-pick chip (<b>Minimum</b> / <b>This bill</b>, <b>Plan</b>, or <b>Full</b>) or type any amount. Set the date and an optional note, then tap <b>Pay</b>.</p>
+        <p>The balance drops right away and you get a <b>payment slip</b> (receipt). If you pay more than the balance, the debt is marked as paid off.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">9</span>Manage: debts &amp; commitments</summary><div class="help-b">
+        <p><b>Your debts</b>: every debt with its balance, rate or installment, and payoff month. The <b>Target</b> tag marks the debt your extra money goes to first.</p>
+        <p><b>Monthly commitments</b> are bills with no end date (phone, Wi-Fi, Netflix, insurance). Tap <b>+ Add</b> to add one with its amount and due day. Tap <b>Mark paid</b> each month; it resets next month. You can pause a commitment you no longer pay.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">10</span>Payoff plan</summary><div class="help-b">
+        <p>Open <b>More → Plan</b>. Pick a method:</p>
+        <ul>
+          <li><b>Snowball</b>: smallest balance first, for quick wins.</li>
+          <li><b>Avalanche</b>: highest interest first. Usually the cheapest.</li>
+          <li><b>Hybrid</b>: clears small debts you can finish in about 3 months, then goes by interest.</li>
+          <li><b>Custom</b>: your own order, set with the arrows in <b>Payoff order</b>.</li>
+        </ul>
+        <p><b>Extra each month</b>: money on top of all minimums. The impact box shows how much sooner you'll be debt-free and how much interest you save.</p>
+        <p><b>Roll freed-up money</b>: when a debt is paid off, its payment moves to the next one.</p>
+        <p><b>Budget step-up</b>: raise your payoff budget every 3, 6 or 12 months, e.g. after a pay rise.</p>
+        <p><b>One-time extra payments</b>: bonus, tax refund, side income in a chosen month.</p>
+        <p><b>Compare methods</b>, <b>Balance over time</b> (chart) and the <b>Monthly schedule</b> show the full plan. Tap a row in Compare to switch method.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">11</span>History</summary><div class="help-b">
+        <p><b>More → History</b> lists every debt payment, grouped by month with monthly totals. Tap a payment to see its slip. <b>Export CSV</b> downloads them all.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">12</span>Export &amp; reports</summary><div class="help-b">
+        <p>Tap the <b>download</b> button in the top bar.</p>
+        <p><b>Expense report:</b> choose <b>Pay cycle</b>, <b>Month</b> or <b>Year</b>, pick the period, and download:</p>
+        <ul>
+          <li><b>Excel (.xlsx)</b>: a Summary sheet (overview, cash flow, savings rate) plus By category, Trend, Expenses, Debt payments and Income sheets. Totals are live formulas, and lists have filters.</li>
+          <li><b>PDF</b>: a printable report with key figures, cash flow, category chart, weekly/monthly trend and every transaction.</li>
+        </ul>
+        <p><b>Spreadsheet (CSV):</b> all debt payments, or your full payoff schedule.</p>
+        <p><b>Offline app (HTML):</b> a copy of the app with your data (keep it private) or with sample data for sharing. Changes in an offline copy don't sync back.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">13</span>Settings, dark mode &amp; account</summary><div class="help-b">
+        <p><b>Appearance:</b> Auto (follows your phone), Light or Dark. The moon/sun button in the top bar switches quickly.</p>
+        <p><b>Payday</b> and <b>Currency label</b> (default RM) are in <b>Settings</b>.</p>
+        <p><b>Sync &amp; privacy:</b> your data is saved to your account and syncs live across your phone and computer. Only you can see it.</p>
+        <p><b>Sign out:</b> More → Sign out.</p>
+      </div></details>
+
+      <details><summary><span class="glyph">?</span>Tips</summary><div class="help-b">
+        <ul>
+          <li>Log expenses the same day. It takes 5 seconds and keeps <b>Safe per day</b> accurate.</li>
+          <li>Check your credit card statement monthly and use <b>Update balance</b> so interest is counted.</li>
+          <li>Even RM 50 extra a month can take months off your payoff date. Try it in the Plan.</li>
+          <li>Download a monthly PDF report to review your spending at the end of each pay cycle.</li>
+        </ul>
+      </div></details>
+    </div>
+  </section>
 </div>
 <nav class="tabbar" id="dw-tabbar" aria-label="Main">
   <div class="in">
@@ -818,13 +950,17 @@ function renderHistory(){
   el.innerHTML=h;
 }
 
-/* ---------- daily expenses + cycle dashboard (cycle runs 28th to 27th) ---------- */
-const CY_DAY=28;
+/* ---------- daily expenses + cycle dashboard (cycle runs from payday to the day before the next payday) ---------- */
+const CY_DEFAULT=28;
+function payDay(){const d=Math.round(num(S.settings.payday));return d>=1&&d<=31?d:CY_DEFAULT}
+function cyAt(y,m){const pd=payDay();return new Date(y,m,Math.min(pd,new Date(y,m+1,0).getDate()))}
+const dayLabel=d=>d===31?"31st or last day of month":ordinal(d);
+function paydayOptions(){const cur=payDay();return Array.from({length:31},(_,i)=>i+1).map(d=>'<option value="'+d+'"'+(d===cur?' selected':'')+'>'+dayLabel(d)+'</option>').join('')}
 const CY_CATS=["Food","Fuel","Shopping","Transport","Entertainment","Health","Other"];
 function cyPd(ds){const [y,m,d]=String(ds).split("-").map(Number);return new Date(y,m-1,d)}
 function cyYmd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function cyStart(ds){const x=typeof ds==="string"?cyPd(ds):ds;return x.getDate()>=CY_DAY?new Date(x.getFullYear(),x.getMonth(),CY_DAY):new Date(x.getFullYear(),x.getMonth()-1,CY_DAY)}
-function cyEnd(start){return new Date(start.getFullYear(),start.getMonth()+1,CY_DAY-1)}
+function cyStart(ds){const x=typeof ds==="string"?cyPd(ds):ds;const s=cyAt(x.getFullYear(),x.getMonth());return x>=s?s:cyAt(x.getFullYear(),x.getMonth()-1)}
+function cyEnd(start){const n=cyAt(start.getFullYear(),start.getMonth()+1);return new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)}
 /* ---------- account links: every expense and income moves money in or out of one account ---------- */
 function accName(id){const a=S.accounts.find(x=>x.id===id);return a?a.name:""}
 function accSelect(selId,current){
@@ -1028,7 +1164,8 @@ function renderExpenses(){
     return '<div class="row-item" style="cursor:default"><div class="grow"><div class="t1">'+fmtDay(k)+' – '+fmtDay(cyYmd(end))+(k===key?' (current)':'')+'</div><div class="t2">Income '+money(cyc[k].i)+' · Debt '+money(cyc[k].p)+' · Expenses '+money(cyc[k].e)+'</div></div><div class="amt">'+money(cyc[k].p+cyc[k].e)+'</div></div>'}).join('');
   const accSection=accountsSection();
   el.innerHTML=accSection+'<div class="sec-head"><div><h2 class="h2">Daily expenses</h2><div class="muted small">Cycle '+esc(fmtDay(key))+' to '+esc(fmtDay(cyYmd(ce)))+'</div></div><button class="link" type="button" data-act="addexp">+ Add</button></div>'
-    +'<div class="field"><label for="inc-in">Monthly take-home pay</label><div class="money"><span>'+cur()+'</span><input id="inc-in" type="number" inputmode="decimal" value="'+(inc||"")+'" placeholder="e.g. 2650"></div></div>'
+    +'<div class="grid2"><div class="field"><label for="inc-in">Monthly take-home pay</label><div class="money"><span>'+cur()+'</span><input id="inc-in" type="number" inputmode="decimal" value="'+(inc||"")+'" placeholder="e.g. 2650"></div></div>'
+    +'<div class="field"><label for="pd-in">Payday</label><select class="input" id="pd-in">'+paydayOptions()+'</select></div></div>'
     +summary+catHtml
     +'<div class="sec-head"><h2 class="h2">Part-time income</h2><button class="link" type="button" data-act="addinc">+ Add</button></div>'
     +(incLog.length?'<div class="panel list">'+incLog.map(x=>'<button class="row-item" type="button" data-inc="'+esc(x.id)+'"><div class="grow"><div class="t1">'+esc(x.source||'Part-time')+'</div><div class="t2">'+fmtDay(x.date)+'</div></div><div class="amt">'+money(num(x.amount))+'</div></button>').join('')+'</div>':'<div class="muted small">No part-time income this cycle yet.</div>')
@@ -1036,6 +1173,7 @@ function renderExpenses(){
     +'<div class="sec-head"><h2 class="h2">Debt payments this cycle</h2></div>'+payList
     +'<div class="sec-head"><h2 class="h2">Cycle history</h2></div>'+(hist?'<div class="panel list">'+hist+'</div>':'<div class="muted small">Your history appears here once you log payments or expenses.</div>');
   $("#inc-in").addEventListener("change",e=>saveSettings({income:r2(num(e.target.value))}));
+  $("#pd-in").addEventListener("change",e=>{saveSettings({payday:Number(e.target.value)});toast("Payday set to the "+ordinal(Number(e.target.value)))});
 }
 
 /* ---------- more menu (Plan / History) ---------- */
@@ -1045,6 +1183,7 @@ function moreSheet(){
     +'<div style="display:flex;flex-direction:column;gap:10px">'
     +opt("plan","Plan","Payoff timeline and how your extra money is used",'<path d="M4 18l5-6 4 3 7-9"></path><path d="M16 6h4v4"></path>')
     +opt("history","History","Every debt payment you have recorded",'<circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path>')
+    +opt("help","How to use","A guide to every feature",'<circle cx="12" cy="12" r="8.5"></circle><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.6.2-.9.7-.9 1.3v.5"></path><circle cx="12" cy="16.6" r=".6"></circle>')
     +'</div>'
     +(window.DW_USER?'<div class="panel" style="margin-top:6px;padding:14px 16px;display:flex;align-items:center;gap:12px"><span class="glyph" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 19.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"></path></svg></span><div class="grow"><div class="t2">Signed in as</div><div class="t1">'+esc(window.DW_USER)+'</div></div></div><button class="btn danger block" type="button" id="dwOut">Sign out</button>':''));
   const o=$("#dwOut"); if(o) o.addEventListener("click",()=>window.DW_SIGNOUT());
@@ -1065,10 +1204,10 @@ function render(){
   return P;
 }
 function go(v){
-  if(!["home","debts","plan","expenses","history"].includes(v))v="home";
+  if(!["home","debts","plan","expenses","history","help"].includes(v))v="home";
   S.view=v;$$("section[data-view]").forEach(s=>s.hidden=s.dataset.view!==v);
   $$(".tab[data-go]").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
-  const mt=$("#moreTab"); if(mt){ if(v==="plan"||v==="history") mt.setAttribute("aria-current","page"); else mt.removeAttribute("aria-current") }
+  const mt=$("#moreTab"); if(mt){ if(v==="plan"||v==="history"||v==="help") mt.setAttribute("aria-current","page"); else mt.removeAttribute("aria-current") }
   window.scrollTo(0,0);
 }
 
@@ -1310,11 +1449,11 @@ function settingsSheet(){
   const ex=S.debts.some(d=>d.example)||S.payments.some(p=>p.example);
   openSheet(sheetHead("Settings")
    +'<div class="field"><span class="flabel">Appearance</span><div class="seg three" role="group" aria-label="Appearance"><button type="button" data-theme-opt="auto">Auto</button><button type="button" data-theme-opt="light">Light</button><button type="button" data-theme-opt="dark">Dark</button></div><span class="muted small">Auto follows your phone or computer setting.</span></div>'
-   +'<form id="stForm" style="display:flex;flex-direction:column;gap:12px" novalidate><div class="field"><label for="st-cur">Currency label</label><input class="input" id="st-cur" maxlength="4" value="'+cur()+'"></div><button class="btn brand block" type="submit">Save</button></form>'
+   +'<form id="stForm" style="display:flex;flex-direction:column;gap:12px" novalidate><div class="grid2"><div class="field"><label for="st-pd">Payday</label><select class="input" id="st-pd">'+paydayOptions()+'</select></div><div class="field"><label for="st-cur">Currency label</label><input class="input" id="st-cur" maxlength="4" value="'+cur()+'"></div></div><span class="muted small" style="margin-top:-6px">Your pay cycle runs from payday to the day before the next one.</span><button class="btn brand block" type="submit">Save</button></form>'
    +'<button class="btn" type="button" id="openExport">Export options</button>'
    +(ex?'<button class="btn danger" type="button" id="clearEx2">Clear example data</button>':'')
    +'<p class="muted small" style="margin:0">'+(S.standalone?'This offline copy saves your changes in this browser only. Clearing browser data erases them, so export a fresh copy now and then.':'Your data is saved with this tracker and only you, its owner, can see or change it, even if you share the link.')+'</p>');
-  $("#stForm").addEventListener("submit",ev=>{ev.preventDefault();saveSettings({currency:$("#st-cur").value.trim()||"RM"});closeSheet();toast("Saved")});
+  $("#stForm").addEventListener("submit",ev=>{ev.preventDefault();saveSettings({currency:$("#st-cur").value.trim()||"RM",payday:Number($("#st-pd").value)});closeSheet();toast("Saved")});
   $("#openExport").addEventListener("click",exportSheet);
   $$("[data-theme-opt]").forEach(x=>x.addEventListener("click",()=>setTheme(x.dataset.themeOpt))); syncThemeUI();
   const c=$("#clearEx2");if(c)c.addEventListener("click",()=>{closeSheet();clearExamples()});
@@ -1342,7 +1481,7 @@ async function offer(filename,text,type){
     catch(e){ toast("Couldn’t export the file.") }
     return;
   }
-  toast("Downloads aren’t available in this view.");
+  await saveFile(filename,text,type);
 }
 function makeIcon(){
   try{ const L=document.querySelector('link[rel="apple-touch-icon"]'); if(L&&L.href) return L.href }catch(e){}
@@ -1395,13 +1534,16 @@ function exportMine(){
 function exportSample(){ offer("debt-wallet-sample.html",buildStandalone(sampleData(),"sample"),"text/html") }
 function exportSheet(){
   openSheet(sheetHead("Export")
+   +'<div class="flabel">Expense report (Excel or PDF)</div>'
+   +'<button class="row-item panel" type="button" id="exReport" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic('<path d="M5 20V10M12 20V4M19 20v-7"/>')+'</span><span class="grow"><span class="t1" style="display:block">Expense report</span><span class="t2" style="display:block">By pay cycle, month or year. Summary, cash flow, categories and every transaction.</span></span></button>'
    +'<div class="flabel">Offline app (HTML)</div>'
    +'<button class="row-item panel" type="button" id="exMine" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')+'</span><span class="grow"><span class="t1" style="display:block">With my data</span><span class="t2" style="display:block">Your debts, payments and plan in one file. Opens in any browser, no sign-in. Keep it private.</span></span></button>'
    +'<button class="row-item panel" type="button" id="exSample" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic('<path d="M12 3.5 14.4 9l5.6.5-4.3 3.8 1.3 5.6L12 16l-5 2.9 1.3-5.6L4 9.5 9.6 9z"/>')+'</span><span class="grow"><span class="t1" style="display:block">With sample data</span><span class="t2" style="display:block">Random example debts for sharing. Nothing of yours is included.</span></span></button>'
    +'<div class="flabel">Spreadsheet (CSV)</div>'
    +'<div class="btns"><button class="btn" type="button" id="exPay">Payments</button><button class="btn" type="button" id="exPlan">Payoff schedule</button></div>'
    +'<p class="muted small" style="margin:0">Changes in an offline copy stay in that browser. They don’t sync back here.</p>'
-   +'<a class="btn" href="https://claude.ai/artifact/U42Ya87TWrH6g9sHiz7bTV" target="_blank" rel="noopener" style="text-decoration:none">How to use Financial Wallet ↗</a>');
+   +'<button class="btn" type="button" data-go="help">How to use Financial Wallet</button>');
+  $("#exReport").addEventListener("click",reportSheet);
   $("#exMine").addEventListener("click",exportMine);$("#exSample").addEventListener("click",exportSample);
   $("#exPay").addEventListener("click",exportPayments);$("#exPlan").addEventListener("click",exportPlan);
 }
@@ -1415,6 +1557,285 @@ function exportPlan(){
   if(!open.length||P.cur.stuck){toast(open.length?"This budget never clears the debt, so there’s no schedule.":"No debts to plan");return}
   const rows=[["Month"].concat(open.map(d=>d.name),["Interest","Total paid","Remaining"])].concat(P.cur.schedule.map(r=>[monLabel(r.m)].concat(open.map(d=>(r.pays[d.id]||0).toFixed(2)),[r.interest.toFixed(2),r.paid.toFixed(2),r.total.toFixed(2)])));
   offer("payoff-schedule-"+S.settings.strategy+".csv",rows.map(r=>r.map(csvCell).join(",")).join("\n"));
+}
+
+
+/* ---------- expense reports (Excel / PDF) ---------- */
+const LIBS={
+  exceljs:"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js",
+  jspdf:"https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js",
+  autotable:"https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"
+};
+const _libs={};
+function loadScript(src){
+  if(!_libs[src]) _libs[src]=new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.async=true;s.onload=ok;s.onerror=()=>{delete _libs[src];no(new Error("load"))};document.head.appendChild(s)});
+  return _libs[src];
+}
+/* save a file: claude.ai downloads API when present, otherwise a normal browser download */
+async function saveFile(filename,data,type){
+  if(window.claude&&window.claude.use){ let dl=null; try{ dl=await window.claude.use("downloads") }catch(e){}
+    if(dl){ try{ await dl.save({filename,data}); toast("Saved "+filename) }catch(e){ if(!(e&&e.code==="declined")) toast("Couldn’t export the file.") } return } }
+  try{
+    const blob=data instanceof Blob?data:new Blob([data],{type:type||"text/plain"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename; a.rel="noopener";
+    document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
+    toast("Downloaded "+filename);
+  }catch(e){ toast("Couldn’t export the file.") }
+}
+
+const RPT_KINDS={cycle:"Pay cycle",month:"Month",year:"Year"};
+function rptPeriods(kind){
+  const dates=[].concat(S.expenses,S.income,S.payments).map(x=>x.date).filter(Boolean);
+  dates.push(cyYmd(today()));
+  const set=new Set(dates.map(ds=>kind==="cycle"?cyYmd(cyStart(ds)):kind==="month"?String(ds).slice(0,7):String(ds).slice(0,4)));
+  return Array.from(set).sort().reverse();
+}
+function rptRange(kind,key){
+  let from,to,label;
+  if(kind==="cycle"){ from=cyPd(key); to=cyEnd(from); label="Pay cycle "+fmtDay(key)+" – "+fmtDay(cyYmd(to)) }
+  else if(kind==="month"){ const [y,m]=key.split("-").map(Number); from=new Date(y,m-1,1); to=new Date(y,m,0); label=fmtMonth(key) }
+  else { const y=Number(key); from=new Date(y,0,1); to=new Date(y,11,31); label="Year "+y }
+  return {from,to,fromIso:cyYmd(from),toIso:cyYmd(to),label};
+}
+function rptPeriodLabel(kind,key){
+  if(kind==="cycle"){const s=cyPd(key),e=cyEnd(s);return s.getDate()+" "+MON[s.getMonth()]+" – "+e.getDate()+" "+MON[e.getMonth()]+" "+e.getFullYear()}
+  return kind==="month"?fmtMonth(key):key;
+}
+function buildReport(kind,key){
+  const R=rptRange(kind,key), inR=ds=>ds&&ds>=R.fromIso&&ds<=R.toIso;
+  const byDate=(a,b)=>String(a.date).localeCompare(String(b.date))||num(a.ts)-num(b.ts);
+  const exps=S.expenses.filter(x=>inR(x.date)).sort(byDate);
+  const inc=S.income.filter(x=>inR(x.date)).sort(byDate);
+  const pays=S.payments.filter(x=>inR(x.date)).sort(byDate);
+  const t=today(), tIso=cyYmd(t);
+  // tracking starts at your first recorded expense, income or payment: no salary or days are counted before that
+  const first=[].concat(S.expenses,S.income,S.payments).map(x=>x.date).filter(Boolean).sort()[0]||tIso;
+  const salaryFrom=first, startIso=first>R.fromIso?first:R.fromIso;
+  // salary: one take-home pay for every payday inside the period (from the first tracked cycle up to today)
+  let paydays=0; for(let d=new Date(R.from.getFullYear(),R.from.getMonth()-1,1); d<=R.to; d=new Date(d.getFullYear(),d.getMonth()+1,1)){ const p=cyYmd(cyAt(d.getFullYear(),d.getMonth())); if(p>=R.fromIso&&p<=R.toIso&&p<=tIso&&p>=salaryFrom) paydays++ }
+  const salary=r2(paydays*num(S.settings.income));
+  // commitments marked paid whose due date falls in the period
+  const comm=[]; S.subs.forEach(s=>{ const day=Math.min(31,Math.max(1,Math.round(num(s.dueDay)||1)));
+    (s.paidMonths||[]).forEach(ym=>{ const [y,m]=ym.split("-").map(Number); const due=cyYmd(new Date(y,m-1,Math.min(day,new Date(y,m,0).getDate()))); if(inR(due)) comm.push({date:due,name:s.name||"Commitment",amount:num(s.amount)}) }) });
+  comm.sort(byDate);
+  const sum=a=>r2(a.reduce((s,x)=>s+num(x.amount),0));
+  const totE=sum(exps), totI=sum(inc), totP=sum(pays), totC=sum(comm);
+  const moneyIn=r2(salary+totI), moneyOut=r2(totE+totP+totC), net=r2(moneyIn-moneyOut);
+  const endForAvg=R.to<t?R.to:t, days=Math.max(1,Math.round((endForAvg-cyPd(startIso))/864e5)+1);
+  const cats={}; exps.forEach(x=>{const k=x.category||"Other";cats[k]=cats[k]||{amount:0,count:0};cats[k].amount+=num(x.amount);cats[k].count++});
+  const catRows=Object.keys(cats).map(k=>({name:k,amount:r2(cats[k].amount),count:cats[k].count,pct:totE?cats[k].amount/totE:0})).sort((a,b)=>b.amount-a.amount);
+  let largest=null; exps.forEach(x=>{if(!largest||num(x.amount)>num(largest.amount))largest=x});
+  // trend: by month for a year, by week otherwise
+  const trend=[];
+  if(kind==="year"){
+    const lastM=Number(key)===t.getFullYear()?t.getMonth():11;
+    for(let m=0;m<=lastM;m++){ const ym=key+"-"+String(m+1).padStart(2,"0"), f=x=>String(x.date).slice(0,7)===ym;
+      trend.push({label:MON[m]+" "+key,exp:sum(exps.filter(f)),debt:sum(pays.filter(f)),inc:sum(inc.filter(f))}) }
+  } else {
+    for(let s=new Date(R.from), w=1; s<=R.to; s=new Date(s.getFullYear(),s.getMonth(),s.getDate()+7), w++){
+      const e=new Date(s.getFullYear(),s.getMonth(),s.getDate()+6), eIso=cyYmd(e>R.to?R.to:e), sIso=cyYmd(s), f=x=>x.date>=sIso&&x.date<=eIso;
+      trend.push({label:"Week "+w+" ("+s.getDate()+" "+MON[s.getMonth()]+" – "+(e>R.to?R.to:e).getDate()+" "+MON[(e>R.to?R.to:e).getMonth()]+")",exp:sum(exps.filter(f)),debt:sum(pays.filter(f)),inc:sum(inc.filter(f))});
+    }
+  }
+  return {kind,key,R,exps,inc,pays,comm,salary,paydays,totE,totI,totP,totC,moneyIn,moneyOut,net,
+    savingsRate:moneyIn>0?net/moneyIn:null,days,avgDay:r2(totE/days),catRows,largest,trend,cur:S.settings.currency||"RM",
+    generated:fmtDay(tIso),partial:startIso>R.fromIso,trackedFrom:startIso,income:num(S.settings.income),payday:payDay()};
+}
+const rptFile=(D,ext)=>"expense-report-"+(D.kind==="cycle"?"cycle-"+D.key:D.key)+"."+ext;
+const ascii=s=>String(s==null?"":s).replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7E\xA0-\xFF]/g,"");
+const rmoney=(cur,n)=>(n<0?"-":"")+cur+" "+Math.abs(n).toLocaleString("en-MY",{minimumFractionDigits:2,maximumFractionDigits:2});
+const pct=n=>n==null?"–":(n*100).toFixed(1)+"%";
+
+async function exportExpenseXlsx(D){
+  await loadScript(LIBS.exceljs);
+  const X=window.ExcelJS, wb=new X.Workbook(), cur=D.cur.replace(/"/g,"");
+  wb.creator="Financial Wallet"; wb.created=new Date(); wb.title="Expense report – "+D.R.label;
+  const FMT='"'+cur+'" #,##0.00;[Red]-"'+cur+'" #,##0.00', DATE="dd mmm yyyy", BRAND="FF0D6B5B", SOFT="FFDFF1EB", INK="FF0F1F1C", MUTED="FF5B6E69";
+  const utc=ds=>{const [y,m,d]=String(ds).split("-").map(Number);return new Date(Date.UTC(y,m-1,d))};
+  const page={paperSize:9,orientation:"portrait",fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.5,right:.5,top:.6,bottom:.6,header:.3,footer:.3}};
+  const head=(ws,title,cols)=>{
+    ws.mergeCells(1,1,1,cols); const c=ws.getCell(1,1); c.value=title; c.font={bold:true,size:16,color:{argb:"FFFFFFFF"}};
+    c.fill={type:"pattern",pattern:"solid",fgColor:{argb:BRAND}}; c.alignment={vertical:"middle",indent:1}; ws.getRow(1).height=30;
+    ws.mergeCells(2,1,2,cols); const s=ws.getCell(2,1); s.value=D.R.label+"  ·  "+fmtDay(D.R.fromIso)+" to "+fmtDay(D.R.toIso)+"  ·  Generated "+D.generated;
+    s.font={size:10,color:{argb:MUTED}}; s.alignment={indent:1}; ws.getRow(2).height=18;
+    ws.headerFooter.oddFooter="&L&8Financial Wallet – Expense report&R&8Page &P of &N";
+  };
+  const band=(ws,row,n,total)=>{ for(let c=1;c<=n;c++){ const cell=ws.getCell(row,c);
+      cell.font={bold:true,color:{argb:total?INK:"FFFFFFFF"}}; cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:total?SOFT:BRAND}};
+      if(total) cell.border={top:{style:"thin",color:{argb:BRAND}}} } ws.getRow(row).height=20 };
+  const sect=(ws,row,text,cols)=>{ ws.mergeCells(row,1,row,cols); const c=ws.getCell(row,1); c.value=text; c.font={bold:true,size:12,color:{argb:BRAND}};
+    c.border={bottom:{style:"thin",color:{argb:BRAND}}}; ws.getRow(row).height=20 };
+
+  /* Summary */
+  const ws=wb.addWorksheet("Summary",{views:[{showGridLines:false}],pageSetup:page});
+  ws.columns=[{width:38},{width:20},{width:44}];
+  head(ws,"Expense Report – "+D.R.label,3);
+  let r=4; sect(ws,r++,"Overview",3);
+  const kv=(label,value,fmt,note,bold)=>{ const row=ws.getRow(r); row.getCell(1).value=label; row.getCell(2).value=value;
+    if(fmt) row.getCell(2).numFmt=fmt; row.getCell(2).alignment={horizontal:"right"}; if(note){row.getCell(3).value=note;row.getCell(3).font={size:9,color:{argb:MUTED},italic:true}}
+    if(note) row.getCell(3).alignment={indent:1};
+    if(bold){[1,2].forEach(i=>{row.getCell(i).font=Object.assign({},row.getCell(i).font,{bold:true});row.getCell(i).fill={type:"pattern",pattern:"solid",fgColor:{argb:SOFT}}})}
+    row.getCell(1).border=row.getCell(2).border={bottom:{style:"hair",color:{argb:"FFDEE6E3"}}}; return r++ };
+  kv("Total spent on daily expenses",D.totE,FMT,"Sum of every expense in this period",true);
+  kv("Number of expenses",D.exps.length,"0");
+  kv("Average spend per day",D.avgDay,FMT,"Over "+D.days+" day"+(D.days===1?"":"s")+(D.partial?" (tracking started "+fmtDay(D.trackedFrom)+")":D.R.to>today()?" so far":""));
+  kv("Largest single expense",D.largest?num(D.largest.amount):0,FMT,D.largest?fmtDay(D.largest.date)+" · "+(D.largest.category||"Other")+(D.largest.note?" · "+D.largest.note:""):"");
+  kv("Top category",D.catRows[0]?D.catRows[0].name:"–",null,D.catRows[0]?rmoney(D.cur,D.catRows[0].amount)+" ("+pct(D.catRows[0].pct)+" of spending)":"");
+  r++; sect(ws,r++,"Cash flow",3);
+  const rSal=kv("Salary (take-home)",D.salary,FMT,D.paydays+" payday"+(D.paydays===1?"":"s")+" on the "+ordinal(D.payday)+" × "+rmoney(D.cur,D.income));
+  const rInc=kv("Part-time income",D.totI,FMT,D.inc.length+" entr"+(D.inc.length===1?"y":"ies"));
+  const rIn=kv("Total money in",{formula:"B"+rSal+"+B"+rInc,result:D.moneyIn},FMT,null,true);
+  const rExp=kv("Daily expenses",D.totE,FMT);
+  const rDebt=kv("Debt payments",D.totP,FMT,D.pays.length+" payment"+(D.pays.length===1?"":"s"));
+  const rCom=kv("Monthly commitments (marked paid)",D.totC,FMT,D.comm.length+" bill"+(D.comm.length===1?"":"s"));
+  const rOut=kv("Total money out",{formula:"B"+rExp+"+B"+rDebt+"+B"+rCom,result:D.moneyOut},FMT,null,true);
+  const rNet=kv("Net cash flow (in − out)",{formula:"B"+rIn+"-B"+rOut,result:D.net},FMT,D.net>=0?"You kept this much":"You spent more than came in",true);
+  kv("Savings rate",{formula:"IF(B"+rIn+">0,B"+rNet+"/B"+rIn+",\"–\")",result:D.savingsRate==null?"–":D.savingsRate},"0.0%","Net cash flow ÷ money in. 20% or more is a healthy target");
+  ws.getCell("B"+rNet).font={bold:true,color:{argb:D.net>=0?"FF137A4C":"FFBE3530"}};
+  r++; const note=ws.getRow(r); ws.mergeCells(r,1,r,3);
+  note.getCell(1).value="Notes: Salary is estimated from your monthly take-home pay and payday setting, counted from your first record. Commitments count only bills you marked as paid. Sheets “By category”, “Trend” and “Expenses” have the details.";
+  note.getCell(1).font={size:9,italic:true,color:{argb:MUTED}}; note.getCell(1).alignment={wrapText:true,vertical:"top"}; note.height=42;
+
+  /* By category */
+  const wc=wb.addWorksheet("By category",{views:[{state:"frozen",ySplit:4,showGridLines:false}],pageSetup:page});
+  wc.columns=[{width:24},{width:18},{width:14},{width:12},{width:18}];
+  head(wc,"Spending by category",5);
+  const catData=D.catRows.map(c=>[c.name,c.amount,c.count]);
+  if(catData.length){
+    wc.addTable({name:"Categories",ref:"A4",headerRow:true,totalsRow:true,style:{theme:"TableStyleMedium7",showRowStripes:true},
+      columns:[{name:"Category",totalsRowLabel:"Total"},{name:"Amount",totalsRowFunction:"sum"},{name:"Count",totalsRowFunction:"sum"},{name:"Share"},{name:"Avg per expense"}],
+      rows:catData.map((c,i)=>{const rr=5+i;return [c[0],c[1],c[2],{formula:"IF(SUM($B$5:$B$"+(4+catData.length)+")=0,0,B"+rr+"/SUM($B$5:$B$"+(4+catData.length)+"))",result:D.catRows[i].pct},{formula:"IF(C"+rr+"=0,0,B"+rr+"/C"+rr+")",result:c[2]?c[1]/c[2]:0}]})});
+    wc.getColumn(2).numFmt=FMT; wc.getColumn(5).numFmt=FMT; wc.getColumn(4).numFmt="0.0%"; band(wc,4,5); band(wc,5+catData.length,5,true);
+    wc.addConditionalFormatting({ref:"D5:D"+(4+catData.length),rules:[{type:"dataBar",minLength:0,maxLength:100,cfvo:[{type:"num",value:0},{type:"num",value:1}],color:{argb:"FF5ED6BE"},gradient:false}]});
+  } else wc.getCell("A4").value="No expenses in this period.";
+
+  /* Trend */
+  const wt=wb.addWorksheet("Trend",{views:[{state:"frozen",ySplit:4,showGridLines:false}],pageSetup:page});
+  wt.columns=[{width:30},{width:18},{width:18},{width:18}];
+  head(wt,D.kind==="year"?"Month by month":"Week by week",4);
+  wt.addTable({name:"Trend",ref:"A4",headerRow:true,totalsRow:true,style:{theme:"TableStyleMedium7",showRowStripes:true},
+    columns:[{name:D.kind==="year"?"Month":"Week",totalsRowLabel:"Total"},{name:"Daily expenses",totalsRowFunction:"sum"},{name:"Debt payments",totalsRowFunction:"sum"},{name:"Part-time income",totalsRowFunction:"sum"}],
+    rows:D.trend.map(x=>[x.label,x.exp,x.debt,x.inc])});
+  [2,3,4].forEach(c=>wt.getColumn(c).numFmt=FMT); band(wt,4,4); band(wt,5+D.trend.length,4,true);
+
+  /* Transactions */
+  const listSheet=(name,title,cols,rows,amountCol,widths)=>{
+    const w=wb.addWorksheet(name,{views:[{state:"frozen",ySplit:4,showGridLines:false}],pageSetup:Object.assign({},page,{printTitlesRow:"4:4"})});
+    w.columns=widths.map(x=>({width:x})); head(w,title,cols.length);
+    if(!rows.length){ w.getCell("A4").value="Nothing recorded in this period."; return }
+    w.addTable({name:name.replace(/\W/g,""),ref:"A4",headerRow:true,totalsRow:true,style:{theme:"TableStyleMedium7",showRowStripes:true},
+      columns:cols.map((c,i)=>i===0?{name:c,totalsRowLabel:"Total",filterButton:true}:i===amountCol?{name:c,totalsRowFunction:"sum",filterButton:true}:{name:c,filterButton:true}),rows});
+    w.getColumn(1).numFmt=DATE; w.getColumn(amountCol+1).numFmt=FMT; band(w,4,cols.length); band(w,5+rows.length,cols.length,true);
+  };
+  listSheet("Expenses","All expenses – "+D.R.label,["Date","Category","Note","Paid from","Amount"],D.exps.map(x=>[utc(x.date),x.category||"Other",x.note||"",accName(x.accountId)||"",num(x.amount)]),4,[14,16,30,20,16]);
+  listSheet("Debt payments","Debt payments – "+D.R.label,["Date","Debt","Type","Note","Amount"],D.pays.map(p=>{const d=debtById(p.debtId);return [utc(p.date),d?d.name:(p.debtName||""),p.kind==="extra"?"Extra":"Regular",p.note||"",num(p.amount)]}),4,[14,26,12,26,16]);
+  listSheet("Income","Part-time income – "+D.R.label,["Date","Source","Received into","Amount"],D.inc.map(x=>[utc(x.date),x.source||"Part-time",accName(x.accountId)||"",num(x.amount)]),3,[14,28,22,16]);
+
+  const buf=await wb.xlsx.writeBuffer();
+  await saveFile(rptFile(D,"xlsx"),new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}));
+}
+
+async function exportExpensePdf(D){
+  await loadScript(LIBS.jspdf); await loadScript(LIBS.autotable);
+  const {jsPDF}=window.jspdf, doc=new jsPDF({unit:"pt",format:"a4"}), W=doc.internal.pageSize.getWidth(), H=doc.internal.pageSize.getHeight(), M=40;
+  const BRAND=[13,107,91], SOFT=[223,241,235], INK=[15,31,28], MUTED=[91,110,105], LINE=[222,230,227], GOOD=[19,122,76], BAD=[190,53,48];
+  const money=n=>rmoney(ascii(D.cur),n);
+  doc.setProperties({title:"Expense report - "+ascii(D.R.label),creator:"Financial Wallet"});
+  // header band
+  doc.setFillColor(...BRAND); doc.rect(0,0,W,92,"F");
+  let lx=M; const icon=(document.querySelector('link[rel="apple-touch-icon"]')||{}).href||"";
+  if(/^data:image\/png/.test(icon)){ try{ doc.addImage(icon,"PNG",M,22,48,48); lx=M+62 }catch(e){} }
+  doc.setTextColor(255,255,255); doc.setFont("helvetica","bold"); doc.setFontSize(20); doc.text("Expense Report",lx,46);
+  doc.setFont("helvetica","normal"); doc.setFontSize(11); doc.text(ascii(D.R.label),lx,64);
+  doc.setFontSize(9); doc.text("Generated "+ascii(D.generated),W-M,46,{align:"right"}); doc.text(ascii(fmtDay(D.R.fromIso)+" to "+fmtDay(D.R.toIso)),W-M,60,{align:"right"});
+  // KPI cards
+  const kpis=[["Total expenses",money(D.totE),D.exps.length+" expenses"],["Average per day",money(D.avgDay),D.days+" days"],["Money in",money(D.moneyIn),"Salary + part-time"],["Net cash flow",money(D.net),"Savings rate "+pct(D.savingsRate)]];
+  const gap=10, cw=(W-2*M-gap*3)/4, ky=112;
+  kpis.forEach((k,i)=>{const x=M+i*(cw+gap); doc.setFillColor(...SOFT); doc.roundedRect(x,ky,cw,62,6,6,"F");
+    doc.setTextColor(...MUTED); doc.setFontSize(8.5); doc.text(k[0].toUpperCase(),x+10,ky+17);
+    doc.setTextColor(...(i===3?(D.net>=0?GOOD:BAD):INK)); doc.setFont("helvetica","bold"); doc.setFontSize(13); doc.text(k[1],x+10,ky+37,{maxWidth:cw-16});
+    doc.setFont("helvetica","normal"); doc.setTextColor(...MUTED); doc.setFontSize(8); doc.text(ascii(k[2]),x+10,ky+52)});
+  const base={margin:{left:M,right:M,top:50,bottom:50},theme:"grid",styles:{font:"helvetica",fontSize:9.5,cellPadding:5,textColor:INK,lineColor:LINE,lineWidth:.5},
+    showFoot:"lastPage",headStyles:{fillColor:BRAND,textColor:255,fontStyle:"bold"},footStyles:{fillColor:SOFT,textColor:INK,fontStyle:"bold"},alternateRowStyles:{fillColor:[248,250,249]}};
+  const AT=o=>{ const prev=o.didParseCell; o.didParseCell=c=>{ const cs=(o.columnStyles||{})[c.column.index]; if(cs&&cs.halign&&c.section!=="body"&&!(c.cell.colSpan>1)) c.cell.styles.halign=cs.halign; if(prev) prev(c) }; doc.autoTable(o) };
+  const title=(text,y)=>{ if(y>H-120){doc.addPage();y=60} doc.setTextColor(...BRAND); doc.setFont("helvetica","bold"); doc.setFontSize(12.5); doc.text(text,M,y); doc.setFont("helvetica","normal"); return y+8 };
+  const after=()=>doc.lastAutoTable.finalY+26;
+  // cash flow + highlights side by side
+  let y=title("Cash flow",204);
+  AT(Object.assign({},base,{startY:y,tableWidth:(W-2*M)*0.55,margin:{left:M,right:M},
+    head:[["Item","Amount"]],
+    body:[["Salary (take-home, "+D.paydays+" payday"+(D.paydays===1?"":"s")+")",money(D.salary)],["Part-time income",money(D.totI)],[{content:"Total money in",styles:{fontStyle:"bold"}},{content:money(D.moneyIn),styles:{fontStyle:"bold"}}],
+      ["Daily expenses",money(D.totE)],["Debt payments",money(D.totP)],["Commitments (marked paid)",money(D.totC)],[{content:"Total money out",styles:{fontStyle:"bold"}},{content:money(D.moneyOut),styles:{fontStyle:"bold"}}]],
+    foot:[["Net cash flow",money(D.net)]],columnStyles:{1:{halign:"right"}},didParseCell:c=>{if(c.section==="foot"&&c.column.index===1)c.cell.styles.textColor=D.net>=0?GOOD:BAD}}));
+  const cfEnd=after();
+  const hx=M+(W-2*M)*0.55+16, hw=W-M-hx; let hy=y+4;
+  doc.setFillColor(...SOFT); doc.roundedRect(hx,hy,hw,cfEnd-26-hy,6,6,"F");
+  const hl=[["Top category",D.catRows[0]?ascii(D.catRows[0].name)+" - "+money(D.catRows[0].amount):"-"],["Largest expense",D.largest?money(num(D.largest.amount))+" on "+ascii(fmtDay(D.largest.date)):"-"],["Debt payments",D.pays.length+" payment"+(D.pays.length===1?"":"s")+", "+money(D.totP)],["Savings rate",pct(D.savingsRate)+(D.savingsRate!=null?(D.savingsRate>=0.2?"  (healthy)":D.savingsRate>=0?"  (aim for 20%)":"  (overspent)"):"")]];
+  hy+=20; doc.setTextColor(...BRAND); doc.setFont("helvetica","bold"); doc.setFontSize(10.5); doc.text("Highlights",hx+12,hy); hy+=8;
+  hl.forEach(h=>{hy+=16; doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(...MUTED); doc.text(h[0].toUpperCase(),hx+12,hy); hy+=13; doc.setFontSize(10); doc.setTextColor(...INK); doc.text(doc.splitTextToSize(h[1],hw-24)[0],hx+12,hy)});
+  // categories with bars
+  y=title("Spending by category",cfEnd);
+  const maxPct=Math.max(0.0001,...D.catRows.map(c=>c.pct));
+  AT(Object.assign({},base,{startY:y,head:[["Category","Amount","Count","Share",""]],
+    body:D.catRows.length?D.catRows.map(c=>[ascii(c.name),money(c.amount),String(c.count),pct(c.pct),""]):[[{content:"No expenses in this period.",colSpan:5,styles:{textColor:MUTED}}]],
+    foot:D.catRows.length?[["Total",money(D.totE),String(D.exps.length),"100%",""]]:undefined,
+    columnStyles:{1:{halign:"right"},2:{halign:"right",cellWidth:46},3:{halign:"right",cellWidth:50},4:{cellWidth:150}},
+    didDrawCell:c=>{ if(c.section==="body"&&c.column.index===4&&D.catRows[c.row.index]){ const p=D.catRows[c.row.index].pct/maxPct; doc.setFillColor(...SOFT); doc.rect(c.cell.x+6,c.cell.y+5,c.cell.width-12,c.cell.height-10,"F"); doc.setFillColor(...BRAND); doc.rect(c.cell.x+6,c.cell.y+5,(c.cell.width-12)*p,c.cell.height-10,"F") } }}));
+  // trend
+  y=title(D.kind==="year"?"Month by month":"Week by week",after());
+  AT(Object.assign({},base,{startY:y,head:[[D.kind==="year"?"Month":"Week","Daily expenses","Debt payments","Part-time income"]],
+    body:D.trend.map(x=>[ascii(x.label),money(x.exp),money(x.debt),money(x.inc)]),
+    foot:[["Total",money(D.totE),money(D.totP),money(D.totI)]],columnStyles:{1:{halign:"right"},2:{halign:"right"},3:{halign:"right"}}}));
+  // full lists
+  y=title("All expenses ("+D.exps.length+")",after());
+  AT(Object.assign({},base,{startY:y,head:[["Date","Category","Note","Paid from","Amount"]],
+    body:D.exps.length?D.exps.map(x=>[ascii(fmtDay(x.date)),ascii(x.category||"Other"),ascii(x.note||""),ascii(accName(x.accountId)||""),money(num(x.amount))]):[[{content:"No expenses in this period.",colSpan:5,styles:{textColor:MUTED}}]],
+    foot:D.exps.length?[[{content:"Total",colSpan:4},money(D.totE)]]:undefined,columnStyles:{0:{cellWidth:74},4:{halign:"right",cellWidth:84}},showHead:"everyPage"}));
+  if(D.pays.length){ y=title("Debt payments ("+D.pays.length+")",after());
+    AT(Object.assign({},base,{startY:y,head:[["Date","Debt","Type","Note","Amount"]],
+      body:D.pays.map(p=>{const d=debtById(p.debtId);return [ascii(fmtDay(p.date)),ascii(d?d.name:(p.debtName||"")),p.kind==="extra"?"Extra":"Regular",ascii(p.note||""),money(num(p.amount))]}),
+      foot:[[{content:"Total",colSpan:4},money(D.totP)]],columnStyles:{0:{cellWidth:74},4:{halign:"right",cellWidth:84}},showHead:"everyPage"})) }
+  if(D.inc.length){ y=title("Part-time income ("+D.inc.length+")",after());
+    AT(Object.assign({},base,{startY:y,head:[["Date","Source","Received into","Amount"]],
+      body:D.inc.map(x=>[ascii(fmtDay(x.date)),ascii(x.source||"Part-time"),ascii(accName(x.accountId)||""),money(num(x.amount))]),
+      foot:[[{content:"Total",colSpan:3},money(D.totI)]],columnStyles:{0:{cellWidth:74},3:{halign:"right",cellWidth:84}}})) }
+  y=after(); if(y>H-90){doc.addPage();y=60}
+  doc.setFontSize(8); doc.setTextColor(...MUTED);
+  doc.text(doc.splitTextToSize("Notes: Salary is estimated from your monthly take-home pay ("+money(D.income)+") and payday (the "+ordinal(D.payday)+"), counted from your first record"+(D.partial?" ("+ascii(fmtDay(D.trackedFrom))+")":"")+". Commitments include only bills marked as paid in Financial Wallet.",W-2*M),M,y);
+  // footer on every page
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){ doc.setPage(i); doc.setDrawColor(...LINE); doc.line(M,H-34,W-M,H-34); doc.setFontSize(8); doc.setTextColor(...MUTED);
+    doc.text("Financial Wallet - Expense report - "+ascii(D.R.label),M,H-20); doc.text("Page "+i+" of "+n,W-M,H-20,{align:"right"}) }
+  await saveFile(rptFile(D,"pdf"),doc.output("blob"));
+}
+
+function reportSheet(){
+  let kind=S.rptKind||"month";
+  const draw=()=>{
+    const ps=rptPeriods(kind);
+    openSheet(sheetHead("Expense report")
+      +'<p class="muted small" style="margin:-4px 0 0">A summary of what you spent, earned and paid, with a breakdown by category and every transaction.</p>'
+      +'<div class="field"><span class="flabel">Report by</span><div class="seg three" role="group" aria-label="Report by">'+Object.keys(RPT_KINDS).map(k=>'<button type="button" data-rk="'+k+'" aria-pressed="'+(k===kind)+'">'+RPT_KINDS[k]+'</button>').join('')+'</div></div>'
+      +'<div class="field"><label for="rp-key">'+(kind==="cycle"?"Pay cycle":kind==="month"?"Month":"Year")+'</label><select class="input" id="rp-key">'+ps.map(p=>'<option value="'+esc(p)+'">'+esc(rptPeriodLabel(kind,p))+'</option>').join('')+'</select></div>'
+      +'<div class="panel" id="rp-prev" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px"></div>'
+      +'<div class="btns"><button class="btn brand" type="button" id="rp-xlsx">'+ic('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/>',18)+'Excel (.xlsx)</button><button class="btn primary" type="button" id="rp-pdf">'+ic('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 13h6M9.5 16.5h4"/>',18)+'PDF</button></div>'
+      +'<p class="muted small" style="margin:0">Excel has live totals and filters, good for your own analysis. PDF is ready to print or share.</p>');
+    const prev=()=>{const D=buildReport(kind,$("#rp-key").value);
+      $("#rp-prev").innerHTML='<div class="t2">'+esc(D.R.label)+'</div>'
+        +'<div style="display:flex;justify-content:space-between"><span>Daily expenses</span><b class="mono">'+money(D.totE)+'</b></div>'
+        +'<div style="display:flex;justify-content:space-between"><span>Money in</span><span class="mono">'+money(D.moneyIn)+'</span></div>'
+        +'<div style="display:flex;justify-content:space-between"><span>Money out</span><span class="mono">'+money(D.moneyOut)+'</span></div>'
+        +'<div style="display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:6px"><b>Net</b><b class="mono" style="color:var('+(D.net>=0?'--good':'--bad')+')">'+money(D.net)+'</b></div>'
+        +'<div class="t2">'+D.exps.length+' expense'+(D.exps.length===1?'':'s')+(D.catRows[0]?' · Top: '+esc(D.catRows[0].name):'')+'</div>'};
+    $("#rp-key").addEventListener("change",prev); prev();
+    $$("[data-rk]").forEach(b=>b.addEventListener("click",()=>{kind=S.rptKind=b.dataset.rk;draw()}));
+    const run=async(btn,fn)=>{ const D=buildReport(kind,$("#rp-key").value); const old=btn.innerHTML; btn.disabled=true; btn.textContent="Preparing…";
+      try{ await fn(D) }catch(e){ console.error(e); toast(e&&e.message==="load"?"Couldn’t load the report tool. Check your internet and try again.":"Couldn’t create the report.") }
+      btn.disabled=false; btn.innerHTML=old };
+    $("#rp-xlsx").addEventListener("click",e=>run(e.currentTarget,exportExpenseXlsx));
+    $("#rp-pdf").addEventListener("click",e=>run(e.currentTarget,exportExpensePdf));
+  };
+  draw();
 }
 
 /* ---------- events ---------- */

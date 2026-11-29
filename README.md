@@ -65,6 +65,9 @@ Each new user who signs in gets an empty app. The seed only goes to the email yo
 
 ## Notes
 - Sign out: **More > Sign out**.
+- **How to use:** More → How to use (a full guide inside the app).
+- **Payday:** set it under Home → Daily expenses, or in Settings. Your pay cycle runs from payday to the day before the next one.
+- **Expense reports:** Export (download button) → Expense report → pick Pay cycle / Month / Year → Excel or PDF. The report tools load from the internet the first time you use them.
 - Light / dark mode: the moon/sun button at the top, or **Settings > Appearance** (Auto follows your phone).
 - Changes sync live across your phone and computer.
 - Your old claude.ai link keeps its own separate copy. Changes in one do not appear in the other.
