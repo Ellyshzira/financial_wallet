@@ -399,7 +399,13 @@ tr.click{cursor:pointer}
         <p>Your accounts appear as cards at the top of <b>Home</b>. Swipe left or right to see them all. The total of all balances is shown on the right.</p>
         <p><b>Add:</b> swipe to the end and tap <b>+ Add account</b>. Enter the name (e.g. Maybank, CIMB, TnG), current balance, type (Bank, E-wallet, Savings, Cash, Other), optional last 4 card digits, and a card colour.</p>
         <p><b>Edit or delete:</b> tap a card.</p>
-        <p>Balances update by themselves. An expense takes money out of the account you paid from, and part-time income adds money to the account it went into. Editing or deleting an entry corrects the balance too.</p>
+        <p>Balances update by themselves:</p>
+        <ul>
+          <li>An <b>expense</b>, a <b>debt payment</b> or a <b>commitment marked paid</b> takes money out of the account it was paid from.</li>
+          <li><b>Part-time income</b> adds money to the account it went into.</li>
+          <li>Editing, deleting or undoing any of these puts the money back.</li>
+        </ul>
+        <p>If a balance doesn't match your bank app (e.g. bank fees), tap the card and type the correct balance.</p>
       </div></details>
 
       <details><summary><span class="glyph">4</span>Daily expenses &amp; pay cycle</summary><div class="help-b">
@@ -435,13 +441,16 @@ tr.click{cursor:pointer}
       </div></details>
 
       <details><summary><span class="glyph">8</span>Paying a debt</summary><div class="help-b">
-        <p>Tap the yellow <b>Pay</b> button. Choose the debt, then the amount: use a quick-pick chip (<b>Minimum</b> / <b>This bill</b>, <b>Plan</b>, or <b>Full</b>) or type any amount. Set the date and an optional note, then tap <b>Pay</b>.</p>
-        <p>The balance drops right away and you get a <b>payment slip</b> (receipt). If you pay more than the balance, the debt is marked as paid off.</p>
+        <p>Tap the yellow <b>Pay</b> button. Choose the debt, then the amount: use a quick-pick chip (<b>Minimum</b> / <b>This bill</b>, <b>Plan</b>, or <b>Full</b>) or type any amount.</p>
+        <p><b>Paid from:</b> pick the bank or e-wallet the money came out of, and its balance goes down. Choose <b>Not from my accounts</b> if it was deducted from your salary or someone else paid. The app remembers your last choice.</p>
+        <p>Set the date and an optional note, then tap <b>Pay</b>. The debt balance drops right away and you get a <b>payment slip</b> (receipt). If you pay more than the balance, the debt is marked as paid off.</p>
+        <p><b>Made a mistake?</b> Open <b>More → History</b>, tap the payment, then <b>Delete payment</b>. The amount goes back to the debt and to the account.</p>
       </div></details>
 
       <details><summary><span class="glyph">9</span>Manage: debts &amp; commitments</summary><div class="help-b">
         <p><b>Your debts</b>: every debt with its balance, rate or installment, and payoff month. The <b>Target</b> tag marks the debt your extra money goes to first.</p>
-        <p><b>Monthly commitments</b> are bills with no end date (phone, Wi-Fi, Netflix, insurance). Tap <b>+ Add</b> to add one with its amount and due day. Tap <b>Mark paid</b> each month; it resets next month. You can pause a commitment you no longer pay.</p>
+        <p><b>Monthly commitments</b> are bills with no end date (phone, Wi-Fi, Netflix, insurance). Tap <b>+ Add</b> to add one with its amount and due day. Each month tap <b>Mark paid</b>, check the amount (change it if the bill was different, e.g. electricity), pick <b>Paid from</b>, and confirm. The money comes out of that account. It resets next month.</p>
+        <p>Tapped it by mistake? Tap <b>Paid ✓</b> to undo, and the money goes back. Tap a commitment's name to edit it, or pause one you no longer pay.</p>
       </div></details>
 
       <details><summary><span class="glyph">10</span>Payoff plan</summary><div class="help-b">
@@ -463,15 +472,18 @@ tr.click{cursor:pointer}
         <p><b>More → History</b> lists every debt payment, grouped by month with monthly totals. Tap a payment to see its slip. <b>Export CSV</b> downloads them all.</p>
       </div></details>
 
-      <details><summary><span class="glyph">12</span>Export &amp; reports</summary><div class="help-b">
+      <details><summary><span class="glyph">12</span>Reports, backup &amp; export</summary><div class="help-b">
         <p>Tap the <b>download</b> button in the top bar.</p>
         <p><b>Expense report:</b> choose <b>Pay cycle</b>, <b>Month</b> or <b>Year</b>, pick the period, and download:</p>
         <ul>
           <li><b>Excel (.xlsx)</b>: a Summary sheet (overview, cash flow, savings rate) plus By category, Trend, Expenses, Debt payments and Income sheets. Totals are live formulas, and lists have filters.</li>
           <li><b>PDF</b>: a printable report with key figures, cash flow, category chart, weekly/monthly trend and every transaction.</li>
         </ul>
+        <p><b>Backup &amp; restore</b> are for the <b>admin account only</b>, so other users won't see them.</p>
+        <p><b>Download backup:</b> one file (.json) with everything: accounts, debts, payments, expenses, income, commitments and settings. Download one every month and keep it in Google Drive or iCloud.</p>
+        <p><b>Restore from backup:</b> choose a backup file, check what's inside, then pick <b>Add to my current data</b> or <b>Replace everything</b>. Use this to move to a new account or undo a big mistake.</p>
         <p><b>Spreadsheet (CSV):</b> all debt payments, or your full payoff schedule.</p>
-        <p><b>Offline app (HTML):</b> a copy of the app with your data (keep it private) or with sample data for sharing. Changes in an offline copy don't sync back.</p>
+        <p>On iPhone, files open a <b>Save or share</b> button. Choose <b>Save to Files</b>, or send it by WhatsApp or Mail.</p>
       </div></details>
 
       <details><summary><span class="glyph">13</span>Settings, dark mode &amp; account</summary><div class="help-b">
@@ -487,6 +499,7 @@ tr.click{cursor:pointer}
           <li>Check your credit card statement monthly and use <b>Update balance</b> so interest is counted.</li>
           <li>Even RM 50 extra a month can take months off your payoff date. Try it in the Plan.</li>
           <li>Download a monthly PDF report to review your spending at the end of each pay cycle.</li>
+          <li>Admin: download a backup once a month. It's your safety net if anything goes wrong.</li>
         </ul>
       </div></details>
     </div>
@@ -633,14 +646,33 @@ function dueInfo(d){
 }
 
 /* ---------- storage ---------- */
+const colArr=col=>col==="debts"?S.debts:col==="payments"?S.payments:col==="expenses"?S.expenses:col==="income"?S.income:col==="accounts"?S.accounts:S.subs;
+function setLocal(col,id,data){const arr=colArr(col),i=arr.findIndex(x=>x.id===id),row=Object.assign({id},data);if(i>=0)arr[i]=row;else arr.push(row)}
+function dropLocal(col,id){const arr=colArr(col),i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)}
+/* save / delete: update the screen straight away after the server confirms, so the next action never uses old numbers */
 async function put(col,id,data){
-  if(S.db){ try{ await S.db.collection(col).doc(id).set(data); return true }catch(e){ fail(e); return false } }
-  const arr=col==="debts"?S.debts:col==="payments"?S.payments:col==="expenses"?S.expenses:col==="income"?S.income:col==="accounts"?S.accounts:S.subs; const i=arr.findIndex(x=>x.id===id);
-  const row=Object.assign({id},data); if(i>=0)arr[i]=row; else arr.push(row); persistLocal(); render(); return true;
+  if(S.db){ try{ await S.db.collection(col).doc(id).set(data) }catch(e){ fail(e); return false } setLocal(col,id,data); render(); return true }
+  setLocal(col,id,data); persistLocal(); render(); return true;
 }
 async function del(col,id){
-  if(S.db){ try{ await S.db.collection(col).doc(id).delete(); return true }catch(e){ fail(e); return false } }
-  const arr=col==="debts"?S.debts:col==="payments"?S.payments:col==="expenses"?S.expenses:col==="income"?S.income:col==="accounts"?S.accounts:S.subs; const i=arr.findIndex(x=>x.id===id); if(i>=0)arr.splice(i,1); persistLocal(); render(); return true;
+  if(S.db){ try{ await S.db.collection(col).doc(id).delete() }catch(e){ fail(e); return false } dropLocal(col,id); render(); return true }
+  dropLocal(col,id); persistLocal(); render(); return true;
+}
+/* balance changes run one at a time, and inside the database in one step when supabase-upgrade-v2.sql is installed,
+   so two quick saves (or two devices) can't overwrite each other */
+let balQ=Promise.resolve();
+function addToBalance(col,id,delta,floor){
+  const run=async()=>{
+    const x=colArr(col).find(v=>v.id===id); if(!x) return null; if(!delta) return x;
+    if(S.db&&S.db.adjust){
+      try{ const data=await S.db.adjust(col,id,"balance",r2(delta),floor==null?null:floor); if(data){ setLocal(col,id,data); render(); return Object.assign({id},data) } }
+      catch(e){ if(!(e&&e.fallback)){ fail(e); return null } }
+    }
+    const cur0=colArr(col).find(v=>v.id===id); let nb=r2(num(cur0.balance)+delta); if(floor!=null) nb=Math.max(floor,nb);
+    const data=Object.assign(clean(cur0),{balance:nb});
+    return (await put(col,id,data))?Object.assign({id},data):null;
+  };
+  const p=balQ.then(run,run); balQ=p.catch(()=>{}); return p;
 }
 function persistLocal(){ if(!S.lsKey) return; try{ localStorage.setItem(S.lsKey,JSON.stringify({kind:S.standalone&&S.standalone.kind,debts:S.debts,payments:S.payments,subs:S.subs,expenses:S.expenses,income:S.income,accounts:S.accounts,settings:S.settings})) }catch(e){} }
 let setTimer=null, pend={};
@@ -722,11 +754,42 @@ function subsSection(){
   const T=totals(), paidN=act.filter(x=>subInfo(x).paid).length;
   return head+'<div class="panel list">'+rows+'</div><div class="muted small">Paid this month: '+paidN+' of '+act.length+(T.min>0?' · With debt minimums, about <b style="color:var(--ink)">'+money(tot+T.min)+'</b> a month goes out.':'')+'</div>';
 }
-async function toggleSubPaid(id){
+function subPaySheet(id){
   const x=S.subs.find(v=>v.id===id); if(!x) return;
-  const u=subInfo(x); let pm=(x.paidMonths||[]).filter(m=>m!==u.cur); if(!u.paid) pm.push(u.cur);
-  pm=pm.sort().slice(-12);
-  if(await put("commitments",id,Object.assign(clean(x),{paidMonths:pm}))) toast(u.paid?"Marked unpaid":"Marked paid");
+  const u=subInfo(x), log=Object.assign({},x.paidLog||{}), entry=log[u.cur];
+  if(u.paid){
+    const acc=entry&&entry.acc&&accName(entry.acc)?entry.acc:null, amt=entry?num(entry.amount):num(x.amount);
+    openSheet(sheetHead("Undo payment")
+      +'<p style="margin:0">Mark <b>'+esc(x.name)+'</b> as not paid for '+esc(fmtMonth(u.cur))+'?'+(acc?' '+money(amt)+' goes back to <b>'+esc(accName(acc))+'</b>.':'')+'</p>'
+      +'<div class="btns"><button class="btn" type="button" data-close>Cancel</button><button class="btn danger" type="button" id="sp-undo">Mark as not paid</button></div>');
+    $("#sp-undo").addEventListener("click",async ev=>{ const b=ev.currentTarget; b.disabled=true;
+      delete log[u.cur];
+      if(!(await put("commitments",id,Object.assign(clean(x),{paidMonths:(x.paidMonths||[]).filter(m=>m!==u.cur),paidLog:log})))){b.disabled=false;return}
+      if(acc) await accAdjust(acc,amt);
+      closeSheet(); toast("Marked as not paid"+(acc?", money returned to "+accName(acc):"")) });
+    return;
+  }
+  openSheet(sheetHead("Mark as paid")
+    +'<div class="muted" style="margin-top:-6px">'+esc(x.name)+' · '+esc(fmtMonth(u.cur))+'</div>'
+    +'<form id="spForm" style="display:flex;flex-direction:column;gap:12px" novalidate>'
+    +'<div class="field"><label for="sp-amt">Amount paid</label><div class="money"><span>'+cur()+'</span><input id="sp-amt" type="number" inputmode="decimal" min="0" step="0.01" value="'+num(x.amount)+'"></div><span class="muted small">Change it if this month\'s bill was different.</span></div>'
+    +'<div class="field"><label for="sp-acc">Paid from</label>'+payFromSelect("sp-acc",defaultPayAcc())+'</div>'
+    +'<div id="sp-msg" class="small" role="alert"></div>'
+    +'<button class="btn primary block" type="submit">Mark paid</button></form>');
+  $("#spForm").addEventListener("submit",async ev=>{ ev.preventDefault();
+    const amt=r2(num($("#sp-amt").value)), acc=$("#sp-acc").value, A=acc?S.accounts.find(v=>v.id===acc):null;
+    const msg=m=>{$("#sp-msg").innerHTML='<span class="errline">'+m+'</span>'};
+    if(!(amt>0)) return msg("Enter the amount you paid.");
+    if(A&&notEnough(A,amt)) return msg("Not enough in "+esc(A.name)+" (balance "+money(num(A.balance))+"). Pick another account, or choose “Not from my accounts”.");
+    rememberPayAcc(acc);
+    const b=ev.submitter||$("#spForm button[type=submit]"); b.disabled=true;
+    const pm=(x.paidMonths||[]).filter(m=>m!==u.cur).concat([u.cur]).sort().slice(-24);
+    log[u.cur]={acc:acc||null,amount:amt,date:isoDay(today())};
+    Object.keys(log).forEach(k=>{ if(pm.indexOf(k)<0) delete log[k] });
+    if(!(await put("commitments",id,Object.assign(clean(x),{paidMonths:pm,paidLog:log})))){b.disabled=false;return}
+    if(acc) await accAdjust(acc,-amt);
+    closeSheet(); toast("Marked paid"+(A?", "+A.name+" updated":""));
+  });
 }
 function subForm(x){
   const e=x||{}, isNew=!x;
@@ -962,15 +1025,20 @@ function cyYmd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"
 function cyStart(ds){const x=typeof ds==="string"?cyPd(ds):ds;const s=cyAt(x.getFullYear(),x.getMonth());return x>=s?s:cyAt(x.getFullYear(),x.getMonth()-1)}
 function cyEnd(start){const n=cyAt(start.getFullYear(),start.getMonth()+1);return new Date(n.getFullYear(),n.getMonth(),n.getDate()-1)}
 /* ---------- account links: every expense and income moves money in or out of one account ---------- */
+const PAYACC_KEY="fw-pay-acc";
+function defaultPayAcc(){ let v=null; try{ v=localStorage.getItem(PAYACC_KEY) }catch(e){}
+  if(v==="none") return ""; if(v&&S.accounts.some(a=>a.id===v)) return v; return S.accounts[0]?S.accounts[0].id:"" }
+function rememberPayAcc(v){ try{ localStorage.setItem(PAYACC_KEY,v||"none") }catch(e){} }
+function payFromSelect(selId,current){
+  return '<select class="input" id="'+selId+'">'+S.accounts.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===current?' selected':'')+'>'+esc(a.name)+' · '+money(num(a.balance))+'</option>').join('')
+    +'<option value=""'+(!current?' selected':'')+'>Not from my accounts (e.g. salary deduction)</option></select>';
+}
+function notEnough(a,amt){ return num(a.balance)+0.005<amt }
 function accName(id){const a=S.accounts.find(x=>x.id===id);return a?a.name:""}
 function accSelect(selId,current){
   return '<select class="input" id="'+selId+'">'+S.accounts.map(a=>'<option value="'+esc(a.id)+'"'+(a.id===current?' selected':'')+'>'+esc(a.name)+' · '+money(num(a.balance))+'</option>').join('')+'</select>';
 }
-async function accAdjust(id,delta){
-  const a=S.accounts.find(x=>x.id===id); if(!a||!delta) return;
-  const {id:_skip,...rest}=a;
-  await put("accounts",id,Object.assign(rest,{balance:r2(num(a.balance)+delta)}));
-}
+async function accAdjust(id,delta){ return addToBalance("accounts",id,delta) }
 function expForm(x){
   const e=x||{}, isNew=!x, now=cyYmd(today());
   const noAcc=!S.accounts.length;
@@ -994,7 +1062,7 @@ function expForm(x){
     if(!acc){msg("Pick the bank or e-wallet you paid from.");return}
     const oldAmt=isNew?0:num(e.amount), oldAcc=isNew?null:e.accountId, same=oldAcc===acc;
     const a=S.accounts.find(x=>x.id===acc), avail=num(a.balance)+(same?oldAmt:0);
-    if(avail<amt){msg("Not enough in "+esc(a.name)+" (balance RM"+num(a.balance).toFixed(2)+"). Pick another account, or update this balance first.");return}
+    if(avail+0.005<amt){msg("Not enough in "+esc(a.name)+" (balance "+money(num(a.balance))+"). Pick another account, or update this balance first.");return}
     const data={date,amount:amt,accountId:acc,category:$("#ex-cat").value,note:$("#ex-note").value.trim(),ts:e.ts||Date.now()};
     if(!(await put("expenses",isNew?uid("x"):e.id,data))) return;
     if(isNew) await accAdjust(acc,-amt);
@@ -1005,8 +1073,10 @@ function expForm(x){
   const dl=$("#ex-del");
   if(dl) dl.addEventListener("click",async()=>{
     if(dl.dataset.arm!=="1"){dl.dataset.arm="1";dl.textContent="Tap again to delete";return}
+    dl.disabled=true;
+    if(!(await del("expenses",e.id))){dl.disabled=false;return}
     if(e.accountId) await accAdjust(e.accountId,num(e.amount));
-    if(await del("expenses",e.id)){closeSheet();toast("Deleted, money returned"+(accName(e.accountId)?" to "+accName(e.accountId):""))}
+    closeSheet();toast("Deleted, money returned"+(accName(e.accountId)?" to "+accName(e.accountId):""));
   });
 }
 /* ---------- part-time / extra income log ---------- */
@@ -1041,8 +1111,10 @@ function incForm(x){
   const dl=$("#in-del");
   if(dl) dl.addEventListener("click",async()=>{
     if(dl.dataset.arm!=="1"){dl.dataset.arm="1";dl.textContent="Tap again to delete";return}
+    dl.disabled=true;
+    if(!(await del("income",e.id))){dl.disabled=false;return}
     if(e.accountId) await accAdjust(e.accountId,-num(e.amount));
-    if(await del("income",e.id)){closeSheet();toast("Deleted")}
+    closeSheet();toast("Deleted"+(accName(e.accountId)?", "+accName(e.accountId)+" updated":""));
   });
 }
 /* ---------- bank & e-wallet accounts (card view on Home) ---------- */
@@ -1365,6 +1437,7 @@ function paySheet(preId){
    +'<div class="chips" id="p-quick"></div>'
    +'<div class="grid2"><div class="field"><label for="p-date">Date paid</label><input class="input" id="p-date" type="date" value="'+isoDay(today())+'" max="'+isoDay(today())+'"></div>'
    +'<div class="field"><label for="p-note">Note</label><input class="input" id="p-note" maxlength="40" placeholder="Optional"></div></div>'
+   +'<div class="field"><label for="p-acc">Paid from</label>'+payFromSelect("p-acc",defaultPayAcc())+'<span class="muted small">The amount is taken from this account\'s balance.</span></div>'
    +'<div id="p-msg" class="small"></div>'
    +'<button class="btn primary block" type="button" id="p-go">Record payment</button></div>');
   const draw=()=>{
@@ -1386,13 +1459,18 @@ function paySheet(preId){
     const d=debtById(sel),a=r2(num($("#p-amt").value)),date=$("#p-date").value||isoDay(today());
     if(!(a>0)){$("#p-msg").innerHTML='<span class="errline">Enter how much you paid.</span>';$("#p-amt").focus();return}
     if(date>isoDay(today())){$("#p-msg").innerHTML='<span class="errline">The date can’t be in the future.</span>';return}
-    const btn=$("#p-go");btn.disabled=true;
+    const acc=$("#p-acc").value, A=acc?S.accounts.find(x=>x.id===acc):null;
+    if(A&&notEnough(A,a)){$("#p-msg").innerHTML='<span class="errline">Not enough in '+esc(A.name)+' (balance '+money(num(A.balance))+'). Pick another account, or choose “Not from my accounts”.</span>';return}
+    rememberPayAcc(acc);
+    const btn=$("#p-go");btn.disabled=true;btn.textContent="Saving…";
     const before=totals().pct;
     const after=r2(Math.max(0,num(d.balance)-a));
     const pid=uid("p");
-    const pay={debtId:d.id,debtName:d.name,amount:a,date,note:$("#p-note").value.trim(),kind:a>minNow(d)+.005?"extra":"regular",balanceAfter:after,ts:Date.now()};
-    if(!(await put("payments",pid,pay))){btn.disabled=false;return}
-    if(!(await put("debts",d.id,Object.assign(clean(d),{balance:after})))){btn.disabled=false;return}
+    const pay={debtId:d.id,debtName:d.name,amount:a,date,note:$("#p-note").value.trim(),kind:a>minNow(d)+.005?"extra":"regular",balanceAfter:after,accountId:acc||null,ts:Date.now()};
+    if(!(await put("payments",pid,pay))){btn.disabled=false;upd();return}
+    const nd=await addToBalance("debts",d.id,-a,0);
+    if(nd&&Math.abs(num(nd.balance)-after)>0.005){ pay.balanceAfter=r2(num(nd.balance)); await put("payments",pid,pay) }
+    if(acc) await accAdjust(acc,-a);
     const nowPct=totals().pct;
     const crossed=[25,50,75,100].filter(m=>before*100<m&&nowPct*100>=m-1e-9).pop();
     slipSheet(Object.assign({id:pid},pay),after<=0.005?d.name+" is paid off.":crossed?"Milestone: "+crossed+"% of your debt paid off.":"");
@@ -1406,11 +1484,12 @@ function slipSheet(p,banner){
    +(banner!==undefined?'<div class="okmark">'+ic(ICO.check)+'</div>':'')
    +(banner?'<div class="impact" style="text-align:center"><b>'+esc(banner)+'</b></div>':'')
    +'<div class="slip" aria-label="Payment slip">'
-     +'<div class="c" style="letter-spacing:.2em;font-weight:600">DEBT WALLET</div><div class="c muted">PAYMENT SLIP</div><hr>'
+     +'<div class="c" style="letter-spacing:.2em;font-weight:600">FINANCIAL WALLET</div><div class="c muted">PAYMENT SLIP</div><hr>'
      +'<div class="rl"><span>REF</span><span>'+esc(ref)+'</span></div>'
      +'<div class="rl"><span>DATE</span><span>'+esc(fmtDay(p.date))+'</span></div>'
      +'<div class="rl"><span>PAID TO</span><span>'+esc(d?d.name:(p.debtName||"Removed debt"))+'</span></div>'
      +'<div class="rl"><span>TYPE</span><span>'+(p.kind==="extra"?"EXTRA":"REGULAR")+'</span></div>'
+     +(p.accountId&&accName(p.accountId)?'<div class="rl"><span>PAID FROM</span><span>'+esc(accName(p.accountId))+'</span></div>':'')
      +(p.note?'<div class="rl"><span>NOTE</span><span>'+esc(p.note)+'</span></div>':'')
      +'<hr><div class="rl tot"><span style="color:var(--ink)">AMOUNT</span><span>'+money(num(p.amount))+'</span></div>'
      +(p.balanceAfter!=null?'<div class="rl"><span>BALANCE AFTER</span><span>'+money(num(p.balanceAfter))+'</span></div>':'')
@@ -1419,11 +1498,14 @@ function slipSheet(p,banner){
    +(banner!==undefined?'<button class="btn primary block" type="button" data-close>Done</button>':'<button class="btn danger" type="button" id="delPay">'+ic(ICO.trash,18)+'Delete payment</button>'));
   const dp=$("#delPay");
   if(dp) dp.addEventListener("click",async()=>{
-    if(dp.dataset.arm!=="1"){dp.dataset.arm="1";dp.textContent=d?"Tap again to delete and add "+money(num(p.amount))+" back to the balance":"Tap again to delete";return}
+    const back=p.accountId&&accName(p.accountId);
+    if(dp.dataset.arm!=="1"){dp.dataset.arm="1";dp.textContent="Tap again to delete"+(d?" (adds "+money(num(p.amount))+" back to the debt"+(back?" and to "+back:"")+")":"");return}
     dp.disabled=true;
     if(!(await del("payments",p.id))){dp.disabled=false;return}
-    if(d) await put("debts",d.id,Object.assign(clean(d),{balance:r2(num(d.balance)+num(p.amount)),original:Math.max(num(d.original),r2(num(d.balance)+num(p.amount)))}));
-    closeSheet();toast("Payment deleted");
+    if(d){ const nd=await addToBalance("debts",d.id,num(p.amount)); const cd=debtById(d.id);
+      if(nd&&cd&&num(nd.balance)>num(cd.original)+0.005) await put("debts",d.id,Object.assign(clean(cd),{original:r2(num(nd.balance))})) }
+    if(p.accountId) await accAdjust(p.accountId,num(p.amount));
+    closeSheet();toast("Payment deleted"+(back?", money returned to "+back:""));
   });
 }
 
@@ -1526,26 +1608,96 @@ function sampleData(){
   });
   return {debts,payments,settings:{currency:"RM",strategy:"avalanche",extra:step(100,400,50),stepUp:0,stepEvery:12,rollover:true,snowflakes:[{id:"s-f1",month:on(3,1).slice(0,7),amount:step(800,3000,100),note:"Year-end bonus"}]}};
 }
-function exportMine(){
-  if(!S.debts.length){toast("Add a debt first");return}
-  const strip=o=>JSON.parse(JSON.stringify(o));
-  offer("debt-wallet-my-data-"+isoDay(today())+".html",buildStandalone({debts:strip(S.debts),payments:strip(S.payments),subs:strip(S.subs),settings:strip(S.settings)},"mine"),"text/html");
-}
-function exportSample(){ offer("debt-wallet-sample.html",buildStandalone(sampleData(),"sample"),"text/html") }
 function exportSheet(){
-  openSheet(sheetHead("Export")
-   +'<div class="flabel">Expense report (Excel or PDF)</div>'
-   +'<button class="row-item panel" type="button" id="exReport" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic('<path d="M5 20V10M12 20V4M19 20v-7"/>')+'</span><span class="grow"><span class="t1" style="display:block">Expense report</span><span class="t2" style="display:block">By pay cycle, month or year. Summary, cash flow, categories and every transaction.</span></span></button>'
-   +'<div class="flabel">Offline app (HTML)</div>'
-   +'<button class="row-item panel" type="button" id="exMine" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic('<rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>')+'</span><span class="grow"><span class="t1" style="display:block">With my data</span><span class="t2" style="display:block">Your debts, payments and plan in one file. Opens in any browser, no sign-in. Keep it private.</span></span></button>'
-   +'<button class="row-item panel" type="button" id="exSample" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic('<path d="M12 3.5 14.4 9l5.6.5-4.3 3.8 1.3 5.6L12 16l-5 2.9 1.3-5.6L4 9.5 9.6 9z"/>')+'</span><span class="grow"><span class="t1" style="display:block">With sample data</span><span class="t2" style="display:block">Random example debts for sharing. Nothing of yours is included.</span></span></button>'
+  const row=(id,icon,title,sub)=>'<button class="row-item panel" type="button" id="'+id+'" style="border-top:1px solid var(--line)"><span class="glyph" aria-hidden="true">'+ic(icon)+'</span><span class="grow"><span class="t1" style="display:block">'+title+'</span><span class="t2" style="display:block">'+sub+'</span></span></button>';
+  openSheet(sheetHead("Export & backup")
+   +'<div class="flabel">Reports</div>'
+   +row("exReport",'<path d="M5 20V10M12 20V4M19 20v-7"/>',"Expense report (Excel or PDF)","By pay cycle, month or year. Summary, cash flow, categories and every transaction.")
+   +(isAdmin()?'<div class="flabel">Backup <span class="pill neutral" style="margin-left:6px;text-transform:none;letter-spacing:0">Admin</span></div>'
+   +row("exBackup",'<path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/>',"Download backup","Everything in one file: accounts, debts, payments, expenses, income, commitments and settings.")
+   +row("exRestore",'<path d="M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4.5h14"/>',"Restore from backup","Bring your data back from a backup file, for example on a new account."):'')
    +'<div class="flabel">Spreadsheet (CSV)</div>'
-   +'<div class="btns"><button class="btn" type="button" id="exPay">Payments</button><button class="btn" type="button" id="exPlan">Payoff schedule</button></div>'
-   +'<p class="muted small" style="margin:0">Changes in an offline copy stay in that browser. They don’t sync back here.</p>'
+   +'<div class="btns"><button class="btn" type="button" id="exPay">Debt payments</button><button class="btn" type="button" id="exPlan">Payoff schedule</button></div>'
    +'<button class="btn" type="button" data-go="help">How to use Financial Wallet</button>');
   $("#exReport").addEventListener("click",reportSheet);
-  $("#exMine").addEventListener("click",exportMine);$("#exSample").addEventListener("click",exportSample);
+  if(isAdmin()){ $("#exBackup").addEventListener("click",backupDownload); $("#exRestore").addEventListener("click",restoreSheet) }
   $("#exPay").addEventListener("click",exportPayments);$("#exPlan").addEventListener("click",exportPlan);
+}
+
+/* ---------- backup & restore (admin only) ---------- */
+const ADMIN_EMAILS=["ellysahazira1445@gmail.com"];   // add more emails here to give them backup & restore
+const isAdmin=()=>ADMIN_EMAILS.includes(String(window.DW_USER||"").trim().toLowerCase());
+const BK_COLLS=[["accounts","Accounts",()=>S.accounts],["debts","Debts",()=>S.debts],["payments","Debt payments",()=>S.payments],["expenses","Expenses",()=>S.expenses],["income","Part-time income",()=>S.income],["commitments","Commitments",()=>S.subs]];
+async function backupDownload(){
+  if(!isAdmin()){toast("Backup is only available to the admin.");return}
+  const data={}; BK_COLLS.forEach(([k,,get])=>data[k]=JSON.parse(JSON.stringify(get())));
+  const total=BK_COLLS.reduce((s,[k])=>s+data[k].length,0);
+  if(!total){toast("Nothing to back up yet");return}
+  const b={app:"financial-wallet",version:2,exportedAt:new Date().toISOString(),user:window.DW_USER||null,settings:JSON.parse(JSON.stringify(S.settings)),data};
+  await saveFile("financial-wallet-backup-"+isoDay(today())+".json",JSON.stringify(b,null,1),"application/json");
+}
+function readBackup(text){
+  let b; try{ b=JSON.parse(text) }catch(e){ throw new Error("This file isn’t a valid backup (it can’t be read).") }
+  if(!b||b.app!=="financial-wallet"||!b.data||typeof b.data!=="object") throw new Error("This file isn’t a Financial Wallet backup.");
+  const out={settings:b.settings&&typeof b.settings==="object"?b.settings:null,exportedAt:b.exportedAt,user:b.user,data:{}};
+  BK_COLLS.forEach(([k])=>{ const rows=Array.isArray(b.data[k])?b.data[k]:[];
+    out.data[k]=rows.filter(r=>r&&typeof r==="object"&&r.id!=null&&String(r.id).length<=80).map(r=>Object.assign({},r,{id:String(r.id)})) });
+  if(!BK_COLLS.some(([k])=>out.data[k].length)&&!out.settings) throw new Error("This backup is empty.");
+  return out;
+}
+function restoreSheet(){
+  if(!isAdmin()){toast("Restore is only available to the admin.");return}
+  openSheet(sheetHead("Restore from backup")
+    +'<p class="muted" style="margin:0">Choose a backup file you downloaded from Financial Wallet (it ends in <b>.json</b>).</p>'
+    +'<label class="btn primary block" style="cursor:pointer">'+ic('<path d="M12 20V9M7.5 13.5 12 9l4.5 4.5M5 4.5h14"/>',18)+'Choose backup file<input type="file" id="rs-file" accept=".json,application/json" class="sr"></label>'
+    +'<div id="rs-body"></div>');
+  $("#rs-file").addEventListener("change",async ev=>{
+    const f=ev.target.files&&ev.target.files[0]; if(!f) return;
+    const body=$("#rs-body"); let B;
+    try{ if(f.size>20*1024*1024) throw new Error("This file is too large to be a backup."); B=readBackup(await f.text()) }
+    catch(e){ body.innerHTML='<div class="notice" style="background:var(--bad-soft);margin-top:4px"><span>'+esc(e.message)+'</span></div>'; return }
+    const cnt=k=>B.data[k].length;
+    body.innerHTML='<div class="panel" style="padding:14px 16px;display:flex;flex-direction:column;gap:6px;margin-top:4px">'
+      +'<div class="t1">'+esc(f.name)+'</div>'
+      +'<div class="t2">Made '+(B.exportedAt?esc(fmtDay(String(B.exportedAt).slice(0,10))):"on an unknown date")+(B.user?' by '+esc(B.user):'')+'</div>'
+      +BK_COLLS.map(([k,label])=>'<div style="display:flex;justify-content:space-between"><span>'+label+'</span><b class="mono">'+cnt(k)+'</b></div>').join('')
+      +'</div>'
+      +'<div class="field"><span class="flabel">How to restore</span>'
+      +'<label class="toggle" style="padding:4px 0"><input type="radio" name="rs-mode" value="merge" checked><span><b>Add to my current data</b><span class="muted small" style="display:block">Keeps what you have now. Items in the backup replace items with the same ID.</span></span></label>'
+      +'<label class="toggle" style="padding:4px 0"><input type="radio" name="rs-mode" value="replace"><span><b>Replace everything</b><span class="muted small" style="display:block">Deletes all your current data first, then loads the backup. Can’t be undone.</span></span></label></div>'
+      +'<div id="rs-msg" class="small" role="alert"></div>'
+      +'<button class="btn brand block" type="button" id="rs-go">Restore</button>';
+    const go=$("#rs-go");
+    body.addEventListener("change",()=>{go.dataset.arm="";go.textContent="Restore";go.className="btn brand block"});
+    go.addEventListener("click",async()=>{
+      const mode=(body.querySelector('input[name="rs-mode"]:checked')||{}).value||"merge";
+      if(mode==="replace"&&go.dataset.arm!=="1"){go.dataset.arm="1";go.className="btn danger block";go.textContent="Tap again to delete current data and restore";return}
+      go.disabled=true; $("#rs-file").disabled=true;
+      try{ await restoreData(B,mode,txt=>{go.textContent=txt}); closeSheet(); toast("Backup restored") }
+      catch(e){ console.error(e); go.disabled=false; $("#rs-file").disabled=false; go.textContent="Try again";
+        $("#rs-msg").innerHTML='<span class="errline">Restore stopped part-way: '+esc((e&&e.message)||"connection problem")+'. Your backup file is fine, so you can try again.</span>' }
+    });
+  });
+}
+async function restoreData(B,mode,progress){
+  const strip=r=>{const o=Object.assign({},r);delete o.id;return o};
+  for(const [k,label,get] of BK_COLLS){
+    const rows=B.data[k];
+    progress("Restoring "+label.toLowerCase()+"…");
+    if(S.db&&S.db.bulkSet){
+      if(mode==="replace") await S.db.clear(k);
+      if(rows.length) await S.db.bulkSet(k,rows.map(r=>({id:r.id,data:strip(r)})));
+    } else {
+      if(mode==="replace") for(const x of get().slice()) await del(k,x.id);
+      for(const r of rows) await put(k,r.id,strip(r));
+    }
+    // update the screen straight away
+    if(mode==="replace"){ const arr=colArr(k); arr.splice(0,arr.length) }
+    rows.forEach(r=>setLocal(k,r.id,strip(r)));
+  }
+  if(B.settings){ progress("Restoring settings…"); saveSettings(mode==="replace"?Object.assign({},DEF,B.settings):B.settings) }
+  if(S.db&&S.db.refresh) S.db.refresh();
+  render();
 }
 function exportPayments(){
   if(!S.payments.length){toast("No payments to export yet");return}
@@ -1575,8 +1727,21 @@ function loadScript(src){
 async function saveFile(filename,data,type){
   if(window.claude&&window.claude.use){ let dl=null; try{ dl=await window.claude.use("downloads") }catch(e){}
     if(dl){ try{ await dl.save({filename,data}); toast("Saved "+filename) }catch(e){ if(!(e&&e.code==="declined")) toast("Couldn’t export the file.") } return } }
+  const blob=data instanceof Blob?data:new Blob([data],{type:type||"text/plain"});
+  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(ios&&navigator.canShare){
+    let file=null; try{ file=new File([blob],filename,{type:blob.type||type||"application/octet-stream"}) }catch(e){}
+    if(file&&navigator.canShare({files:[file]})){
+      // iPhone/iPad: show a button, because the share sheet must open from a direct tap
+      openSheet(sheetHead("Your file is ready")
+        +'<div class="panel" style="padding:14px 16px;display:flex;align-items:center;gap:12px"><span class="glyph" aria-hidden="true">'+ic('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/>')+'</span><div class="grow"><div class="t1">'+esc(filename)+'</div><div class="t2">'+Math.max(1,Math.round(blob.size/1024))+' KB</div></div></div>'
+        +'<button class="btn primary block" type="button" id="fs-share">'+ic('<path d="M12 15V4M8 7.5 12 4l4 3.5M6 11v8.5h12V11"/>',18)+'Save or share</button>'
+        +'<p class="muted small" style="margin:0">Choose <b>Save to Files</b> to keep it on your phone, or send it with WhatsApp, Mail and more.</p>');
+      $("#fs-share").addEventListener("click",async()=>{ try{ await navigator.share({files:[file],title:filename}); closeSheet() }catch(e){ if(e&&e.name!=="AbortError") toast("Couldn’t open the share menu.") } });
+      return;
+    }
+  }
   try{
-    const blob=data instanceof Blob?data:new Blob([data],{type:type||"text/plain"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=filename; a.rel="noopener";
     document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
     toast("Downloaded "+filename);
@@ -1616,7 +1781,7 @@ function buildReport(kind,key){
   const salary=r2(paydays*num(S.settings.income));
   // commitments marked paid whose due date falls in the period
   const comm=[]; S.subs.forEach(s=>{ const day=Math.min(31,Math.max(1,Math.round(num(s.dueDay)||1)));
-    (s.paidMonths||[]).forEach(ym=>{ const [y,m]=ym.split("-").map(Number); const due=cyYmd(new Date(y,m-1,Math.min(day,new Date(y,m,0).getDate()))); if(inR(due)) comm.push({date:due,name:s.name||"Commitment",amount:num(s.amount)}) }) });
+    (s.paidMonths||[]).forEach(ym=>{ const [y,m]=ym.split("-").map(Number); const due=cyYmd(new Date(y,m-1,Math.min(day,new Date(y,m,0).getDate()))); if(inR(due)) comm.push({date:due,name:s.name||"Commitment",amount:s.paidLog&&s.paidLog[ym]?num(s.paidLog[ym].amount):num(s.amount)}) }) });
   comm.sort(byDate);
   const sum=a=>r2(a.reduce((s,x)=>s+num(x.amount),0));
   const totE=sum(exps), totI=sum(inc), totP=sum(pays), totC=sum(comm);
@@ -1848,7 +2013,7 @@ document.addEventListener("click",e=>{
   const xi=t.closest("[data-inc]");if(xi){incForm(S.income.find(v=>v.id===xi.dataset.inc));return}
   const xe=t.closest("[data-exp]");if(xe){expForm(S.expenses.find(v=>v.id===xe.dataset.exp));return}
   const p=t.closest("[data-pay]");if(p){paySheet(p.dataset.pay);return}
-  const sp=t.closest("[data-subpay]");if(sp){toggleSubPaid(sp.dataset.subpay);return}
+  const sp=t.closest("[data-subpay]");if(sp){subPaySheet(sp.dataset.subpay);return}
   const se=t.closest("[data-subedit]");if(se){subForm(S.subs.find(x=>x.id===se.dataset.subedit));return}
   const ed=t.closest("[data-edit]");if(ed){debtForm(debtById(ed.dataset.edit));return}
   const db=t.closest("[data-debt]");if(db){debtSheet(db.dataset.debt);return}
@@ -1924,7 +2089,7 @@ if(!EMB) (async()=>{
   if(!db){S.offline=true;render();return}
   S.db=db;
   db.collection("debts").onSnapshot(s=>{S.debts=s.docs.map(d=>Object.assign({id:d.id},d.data()));S.ready.d=true;render()},()=>{});
-  db.collection("payments").orderBy("date","desc").limit(1000).onSnapshot(s=>{S.payments=s.docs.map(d=>Object.assign({id:d.id},d.data()));S.ready.p=true;render()},()=>{});
+  db.collection("payments").orderBy("date","desc").onSnapshot(s=>{S.payments=s.docs.map(d=>Object.assign({id:d.id},d.data()));S.ready.p=true;render()},()=>{});
   db.collection("commitments").onSnapshot(s=>{S.subs=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},()=>{});
   db.collection("accounts").onSnapshot(s=>{S.accounts=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},()=>{});
   db.collection("income").onSnapshot(s=>{S.income=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()},()=>{});

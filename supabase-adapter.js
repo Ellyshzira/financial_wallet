@@ -32,6 +32,17 @@
   let uid = null;
   const subs = new Map();                       // collection -> Set of refresh functions
   const refreshAll = () => subs.forEach(set => set.forEach(fn => fn()));
+  // Live updates: refresh only the collection that changed, and batch bursts (e.g. a restore) into one refresh.
+  const pendingColls = new Set(); let refreshTimer = null;
+  const queueRefresh = coll => {
+    pendingColls.add(coll || "*"); clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(() => {
+      const list = Array.from(pendingColls); pendingColls.clear();
+      if(list.includes("*")) return refreshAll();
+      list.forEach(c => { const set = subs.get(c); if(set) set.forEach(fn => fn()) });
+    }, 250);
+  };
+  const PAGE = 1000;                            // Supabase returns at most 1000 rows per request
   const watch = (coll, fn) => { if(!subs.has(coll)) subs.set(coll, new Set()); subs.get(coll).add(fn); return () => subs.get(coll).delete(fn); };
 
   const store = {
@@ -46,9 +57,15 @@
       if(error) throw error;
     },
     async list(coll){
-      const { data, error } = await sb.from("docs").select("id,data").eq("coll", coll);
-      if(error) throw error;
-      return data;
+      // read every row, page by page, so nothing is cut off after 1000 rows
+      const out = [];
+      for(let from = 0; ; from += PAGE){
+        const { data, error } = await sb.from("docs").select("id,data").eq("coll", coll).order("id").range(from, from + PAGE - 1);
+        if(error) throw error;
+        out.push(...data);
+        if(data.length < PAGE) break;
+      }
+      return out;
     },
     async one(coll, id){
       const { data, error } = await sb.from("docs").select("data").eq("coll", coll).eq("id", id).maybeSingle();
@@ -320,6 +337,30 @@
     });
   }
 
+  /* atomic balance change (needs supabase-upgrade-v2.sql). Throws {fallback:true} if the function isn't installed. */
+  let rpcReady = true;
+  async function adjust(coll, id, field, delta, floor){
+    if(!rpcReady) throw { fallback: true };
+    const { data, error } = await sb.rpc("fw_adjust", { p_coll: coll, p_id: id, p_field: field, p_delta: delta, p_floor: floor == null ? null : floor });
+    if(error){
+      if(/PGRST202|42883|404|could not find the function/i.test((error.code || "") + " " + (error.message || ""))) rpcReady = false;
+      throw Object.assign(new Error(error.message), { fallback: true });
+    }
+    return data;
+  }
+  async function bulkSet(coll, rows){
+    const now = new Date().toISOString();
+    for(let i = 0; i < rows.length; i += 500){
+      const chunk = rows.slice(i, i + 500).map(r => ({ user_id: uid, coll, id: String(r.id), data: r.data, updated_at: now }));
+      const { error } = await sb.from("docs").upsert(chunk, { onConflict: "user_id,coll,id" });
+      if(error) throw error;
+    }
+  }
+  async function clear(coll){
+    const { error } = await sb.from("docs").delete().eq("coll", coll);
+    if(error) throw error;
+  }
+
   window.DW_READY = (async () => {
     if(document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r));
     const { data } = await sb.auth.getSession();
@@ -334,7 +375,8 @@
       location.reload();
     };
     sb.auth.onAuthStateChange(event => { if(event === "SIGNED_OUT") location.reload() });
-    sb.channel("docs-live").on("postgres_changes", { event: "*", schema: "public", table: "docs" }, () => refreshAll()).subscribe();
-    return { collection, doc };
+    sb.channel("docs-live").on("postgres_changes", { event: "*", schema: "public", table: "docs" },
+      p => queueRefresh((p.new && p.new.coll) || (p.old && p.old.coll))).subscribe();
+    return { collection, doc, adjust, bulkSet, clear, refresh: refreshAll };
   })();
 })();

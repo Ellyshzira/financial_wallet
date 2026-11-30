@@ -10,6 +10,7 @@ Data is stored in Supabase; each person only sees their own data.
 | `supabase-adapter.js` | Connects the app to Supabase, shows sign-in / create account | yes (after you add your keys) |
 | `icons/`, `manifest.webmanifest` | Wallet logo, browser tab icon, home-screen icon | yes |
 | `supabase-schema.sql` | Creates the database table and privacy rules | yes |
+| `supabase-upgrade-v2.sql` | Makes balance changes safe (run once) | yes |
 | `supabase-seed.sql` | Your personal data | **no**, keep it on your computer |
 | `.gitignore` | Stops the seed file being committed | yes |
 
@@ -36,6 +37,11 @@ Pick one:
 - **Vercel:** vercel.com > Add New > Project > import the repo. Deploy.
 
 You will get an address like `https://financial-wallet.netlify.app`.
+
+## 3b. Run the v2 upgrade (once)
+In Supabase **SQL Editor > New query**, paste `supabase-upgrade-v2.sql`, click **Run**. You should see `Success`.
+It adds one small function so account and debt balances are changed safely, even if you save quickly or use two devices.
+It doesn't touch your data and is safe to run again. (The app still works without it, but this is safer.)
 
 ## 4. Allow sign-in on your new address
 In Supabase: **Authentication > URL Configuration**
@@ -68,6 +74,6 @@ Each new user who signs in gets an empty app. The seed only goes to the email yo
 - **How to use:** More → How to use (a full guide inside the app).
 - **Payday:** set it under Home → Daily expenses, or in Settings. Your pay cycle runs from payday to the day before the next one.
 - **Expense reports:** Export (download button) → Expense report → pick Pay cycle / Month / Year → Excel or PDF. The report tools load from the internet the first time you use them.
+- **Backup:** Export → Download backup (one .json file with everything). Restore from the same menu.
 - Light / dark mode: the moon/sun button at the top, or **Settings > Appearance** (Auto follows your phone).
 - Changes sync live across your phone and computer.
-- Your old claude.ai link keeps its own separate copy. Changes in one do not appear in the other.
